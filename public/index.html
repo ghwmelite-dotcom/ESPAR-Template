@@ -232,6 +232,9 @@
   .opt.locked{cursor:default;pointer-events:none}
   .opt .fb{float:right;font-weight:700}
   .quiz-hint{margin-top:14px;text-align:center;color:var(--red);font-weight:600;font-size:14px;min-height:1.1em}
+  .q-explain{margin:11px 0 0;padding:9px 12px;border-radius:9px;font-size:13.5px;line-height:1.5;font-weight:500}
+  .q-explain.ok{background:#e7f6ec;color:var(--green-d);border:1px solid var(--green-l)}
+  .q-explain.no{background:#fdeaec;color:var(--red-d);border:1px solid #f1c2c8}
 
   /* completion certificate */
   .certwrap{margin-top:26px;border-top:1px dashed var(--line);padding-top:26px}
@@ -2210,10 +2213,19 @@ function gradeQuiz(silent){
     const opts=document.querySelectorAll(`.opt[data-q="${qi}"]`);
     opts.forEach(o=>{o.classList.add('locked');o.classList.remove('sel');const r=o.querySelector('input');if(r){r.checked=false;r.disabled=true;}});
     const chosen=answered[qi];
-    if(chosen===item.a)score++;
+    const correct=chosen===item.a;
+    if(correct)score++;
     opts[item.a].classList.add('correct');
     if(!opts[item.a].querySelector('.fb'))opts[item.a].insertAdjacentHTML('beforeend','<span class="fb">✓</span>');
-    if(chosen!==item.a){opts[chosen].classList.add('wrong');opts[chosen].insertAdjacentHTML('beforeend','<span class="fb">✗</span>');}
+    if(!correct){opts[chosen].classList.add('wrong');opts[chosen].insertAdjacentHTML('beforeend','<span class="fb">✗</span>');}
+    // show the built-in explanation under the question
+    const qEl=opts[0]?opts[0].closest('.q'):null;
+    if(qEl&&item.fb&&!qEl.querySelector('.q-explain')){
+      const ex=document.createElement('p');
+      ex.className='q-explain '+(correct?'ok':'no');
+      ex.textContent=(correct?'✓ ':'✗ ')+item.fb;
+      qEl.appendChild(ex);
+    }
   });
   document.getElementById('submitQuiz').style.display='none';
   const res=document.getElementById('quizResult');res.classList.add('show');
