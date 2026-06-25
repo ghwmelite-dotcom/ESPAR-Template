@@ -563,6 +563,12 @@
     padding:16px 18px;font-size:13.5px;color:#3a3a3a;line-height:1.6}
   .eycomment .who{display:block;font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
     color:var(--gold-d);font-family:'Segoe UI',sans-serif;margin-bottom:8px}
+  .eydecide{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 8px}
+  .eydecide .eqlbl{font-size:13.5px;font-weight:700;color:var(--green-d)}
+  .eyans{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+  .eyans.ok{background:#e7f6ec;color:var(--green-d);border:1px solid var(--green-l)}
+  .eyans.no{background:#fdeaec;color:var(--red-d);border:1px solid #f1c2c8}
+  .eyor{text-align:center;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:18px 0 14px}
   @media(max-width:760px){
     .myrow.pa,.myrow.ta,.myrow.sc2{grid-template-columns:1fr;gap:11px}
     .eyself{grid-template-columns:1fr;gap:24px}
@@ -1848,8 +1854,16 @@ else applyConfig();
 
         <!-- APPRAISEE'S COMMENT -->
         <div class="mypanel" id="ey-appe" role="tabpanel">
-          <p class="mynote">👤 After the appraiser submits, the <b>appraisee</b> logs back in, reviews the scores and the appraiser's comments, then states whether they agree with how they have been assessed.</p>
-          <div class="eycomment"><span class="who">Appraisee's comment</span>I have reviewed my scores and my supervisor's comments and I am in agreement with the assessment. I am grateful for the recognition of my work on the work programme and staff training, and I accept the observation on records digitisation, which I will prioritise and complete in the first quarter of the coming year. I welcome the recommended trainings and look forward to undertaking them.</div>
+          <p class="mynote">👤 After the appraiser submits, the <b>appraisee</b> logs back in, reviews the scores and the appraiser's comments, then records whether they <b>agree or disagree</b> with how they have been assessed — with reasons. Both responses are shown below.</p>
+
+          <div class="eydecide"><span class="eqlbl">Do you agree with the assessment?</span><span class="eyans ok">✓ Yes — I agree</span></div>
+          <div class="eycomment"><span class="who">Appraisee's comment · agrees</span>I have reviewed my scores and my supervisor's comments and I am in agreement with the assessment. I am grateful for the recognition of my work on the work programme and staff training, and I accept the observation on records digitisation, which I will prioritise and complete in the first quarter of the coming year. I welcome the recommended trainings and look forward to undertaking them.</div>
+
+          <div class="eyor">— or, where the appraisee disagrees —</div>
+
+          <div class="eydecide"><span class="eqlbl">Do you agree with the assessment?</span><span class="eyans no">✗ No — I partially disagree</span></div>
+          <div class="eycomment"><span class="who">Appraisee's comment · partially disagrees</span>I accept most of the assessment and I am grateful for the feedback. I respectfully disagree with the score of 5.0 on records digitisation: 1,170 of the 1,500 active files (78%) were captured against the 80% target, and the shortfall was largely because the data-entry support I requested was not made available in Q3. I would be grateful for the score to be reconsidered in light of this, and I remain committed to clearing the remaining files in the first quarter of 2027.</div>
+          <p class="mynote">🧑‍💼 <b>What happens next:</b> the appraisee's response is recorded on e-SPAR. Where there is disagreement, the matter is referred to the next-level supervisor / Head of Department for review before the appraisal is finalised, and a discussion between appraiser and appraisee may be held to resolve the point raised.</p>
         </div>
       </div>
       </div><!-- /#workedExample -->
