@@ -135,6 +135,12 @@
     display:grid;place-items:center;font-size:22px;margin-bottom:12px}
   .obj h4{font-size:16px;color:var(--green-d);margin-bottom:6px;font-family:'Segoe UI',sans-serif}
   .obj p{font-size:14px;color:var(--muted);margin:0}
+  .comp-card .comp-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:9px}
+  .comp-card .comp-h h4{margin:0}
+  .comp-marks{font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:var(--gold-d);
+    background:#fff5d6;border:1px solid #ecd98a;border-radius:99px;padding:2px 10px}
+  .comp-list{margin:0;padding-left:18px;display:grid;gap:5px}
+  .comp-list li{font-size:13.5px;color:var(--muted);line-height:1.45}
 
   /* tier diagram */
   .tier{border-radius:14px;padding:20px 24px;color:#fff;margin-bottom:14px;position:relative;box-shadow:var(--shadow)}
@@ -859,18 +865,66 @@ else applyConfig();
     <section class="chapter" data-ch="5">
       <span class="eyebrow">Module 5</span>
       <h2 class="title">The Seven Core Competencies</h2>
-      <p class="lead">Beyond <i>what</i> you deliver (targets), the system assesses <i>how</i> you work. These seven competencies carry 40 of the 100 marks.</p>
+      <p class="lead">Beyond <i>what</i> you deliver (targets), the system assesses <i>how</i> you work. These seven competencies carry 40 of the 100 marks — <b>2 marks for each of their 20 descriptions</b> (6 of the seven have 3 descriptions; Communication has 2).</p>
 
       <div class="grid g2">
-        <div class="obj"><div class="ic">🎓</div><h4>1 · Professionalism</h4><p>Demonstrates technical and supervisory skills and mastery of the subject; shows persistence on difficult problems and stays calm under stress; takes responsibility for succeeding or failing on assigned tasks.</p></div>
-        <div class="obj"><div class="ic">🛡️</div><h4>2 · Integrity</h4><p>Demonstrates the values of the Civil Service in daily activities and behaviours; acts without consideration of personal gain; resists undue pressure in decision-making.</p></div>
-        <div class="obj"><div class="ic">🧭</div><h4>3 · Leadership</h4><p>Proactive in developing strategies to accomplish objectives; empowers others to translate vision into results; drives change and improvement.</p></div>
-        <div class="obj"><div class="ic">🗂️</div><h4>4 · Organisation &amp; Management</h4><p>Develops clear targets consistent with agreed strategies and uses time efficiently; plans and implements measures to avoid or overcome risk in own work area; follows up on outcomes to ensure results.</p></div>
-        <div class="obj"><div class="ic">⚡</div><h4>5 · Maximising &amp; Maintaining Productivity</h4><p>Influences processes and events to assure results with available resources; values continuous learning and actively seeks development opportunities; applies outside-the-box thinking to develop novel solutions to work problems.</p></div>
-        <div class="obj"><div class="ic">🤝</div><h4>6 · Teamwork</h4><p>Collaborates with colleagues to achieve organisational goals; solicits and genuinely values others' ideas and expertise; shares credit and accepts joint responsibility for shortcomings.</p></div>
-        <div class="obj" style="grid-column:1/-1"><div class="ic">💬</div><h4>7 · Communication</h4><p>Speaks and writes clearly, listens, asks clarifying questions and responds appropriately; open in sharing information, shows interest in dialogue and keeps people informed.</p></div>
+        <div class="obj comp-card"><div class="ic">🎓</div>
+          <div class="comp-h"><h4>1 · Professionalism</h4><span class="comp-marks">3 descriptions · up to 6 marks</span></div>
+          <ol class="comp-list">
+            <li>Demonstrates technical and supervisory skills and mastery of the subject.</li>
+            <li>Shows persistence on difficult problems and stays calm under stress.</li>
+            <li>Takes responsibility for succeeding or failing on assigned tasks.</li>
+          </ol>
+        </div>
+        <div class="obj comp-card"><div class="ic">🛡️</div>
+          <div class="comp-h"><h4>2 · Integrity</h4><span class="comp-marks">3 descriptions · up to 6 marks</span></div>
+          <ol class="comp-list">
+            <li>Demonstrates the values of the Civil Service in daily activities and behaviours.</li>
+            <li>Acts without consideration of personal gain.</li>
+            <li>Resists undue pressure in decision-making.</li>
+          </ol>
+        </div>
+        <div class="obj comp-card"><div class="ic">🧭</div>
+          <div class="comp-h"><h4>3 · Leadership</h4><span class="comp-marks">3 descriptions · up to 6 marks</span></div>
+          <ol class="comp-list">
+            <li>Proactive in developing strategies to accomplish objectives.</li>
+            <li>Empowers others to translate vision into results.</li>
+            <li>Drives change and improvement.</li>
+          </ol>
+        </div>
+        <div class="obj comp-card"><div class="ic">🗂️</div>
+          <div class="comp-h"><h4>4 · Organisation &amp; Management</h4><span class="comp-marks">3 descriptions · up to 6 marks</span></div>
+          <ol class="comp-list">
+            <li>Develops clear targets consistent with agreed strategies and uses time efficiently.</li>
+            <li>Plans and implements measures to avoid or overcome risk in own work area.</li>
+            <li>Follows up on outcomes to ensure results.</li>
+          </ol>
+        </div>
+        <div class="obj comp-card"><div class="ic">⚡</div>
+          <div class="comp-h"><h4>5 · Maximising &amp; Maintaining Productivity</h4><span class="comp-marks">3 descriptions · up to 6 marks</span></div>
+          <ol class="comp-list">
+            <li>Influences processes and events to assure results with available resources.</li>
+            <li>Values continuous learning and actively seeks development opportunities.</li>
+            <li>Applies outside-the-box thinking to develop novel solutions to work problems.</li>
+          </ol>
+        </div>
+        <div class="obj comp-card"><div class="ic">🤝</div>
+          <div class="comp-h"><h4>6 · Teamwork</h4><span class="comp-marks">3 descriptions · up to 6 marks</span></div>
+          <ol class="comp-list">
+            <li>Collaborates with colleagues to achieve organisational goals.</li>
+            <li>Solicits and genuinely values others' ideas and expertise.</li>
+            <li>Shares credit and accepts joint responsibility for shortcomings.</li>
+          </ol>
+        </div>
+        <div class="obj comp-card" style="grid-column:1/-1"><div class="ic">💬</div>
+          <div class="comp-h"><h4>7 · Communication</h4><span class="comp-marks">2 descriptions · up to 4 marks</span></div>
+          <ol class="comp-list">
+            <li>Speaks and writes clearly, listens, asks clarifying questions and responds appropriately.</li>
+            <li>Open in sharing information, shows interest in dialogue and keeps people informed.</li>
+          </ol>
+        </div>
       </div>
-      <div class="tip"><b>💡 In review:</b> Supervisors note how many descriptions an officer demonstrated, e.g. “demonstrated 2 out of 3,” with concrete remarks and a way forward — never vague phrases.</div>
+      <div class="tip"><b>💡 In review:</b> Supervisors note how many descriptions an officer demonstrated, e.g. “demonstrated 2 out of 3,” with concrete remarks and a way forward — never vague phrases. <b>6 × 6 + 4 = 40 marks.</b></div>
       <div class="footnav"><button class="btn ghost green" onclick="go(4)">← Back</button><button class="btn green" onclick="go(6)">Next: Scoring →</button></div>
     </section>
 
