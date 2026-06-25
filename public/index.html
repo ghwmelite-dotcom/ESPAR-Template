@@ -175,6 +175,17 @@
   .flip-back{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;transform:rotateY(180deg)}
   .flip-back p{font-size:14px;margin:0}
 
+  /* "which applies to you?" picker */
+  .which-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .which-b{flex:1 1 220px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;
+    font-size:14px;font-weight:600;color:var(--green-d);cursor:pointer;font-family:'Segoe UI',sans-serif;transition:.15s}
+  .which-b:hover{border-color:var(--green-l);background:#f3f9f5}
+  .which-b.on{border-color:var(--green);background:#e7f6ec}
+  .which-b:focus-visible{outline:3px solid var(--green-l);outline-offset:2px}
+  .which-out{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.55}
+  .which-out.espar{background:#e7f6ec;border:1px solid var(--green-l);color:#22402f}
+  .which-out.agree{background:#eef4fb;border:1px solid #bcd3ee;color:#1f3a57}
+
   /* accordion */
   .acc{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:var(--card);box-shadow:var(--shadow)}
   .acc-h{padding:16px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;font-weight:700;color:var(--green-d);font-size:16px}
@@ -772,6 +783,16 @@ else applyConfig();
           <p>Completed by officers on the grades of <b>Deputy Director / Analogous grades and below.</b></p>
           <p style="font-size:14px;color:var(--muted)"><b>This is the instrument delivered through E-SPAR — and the focus of this training.</b></p>
         </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;border-left:5px solid var(--gold)">
+        <h3>🧭 Which applies to you?</h3>
+        <p style="font-size:14.5px;color:var(--muted);margin-bottom:12px">Tap your grade band:</p>
+        <div class="which-btns">
+          <button type="button" class="which-b" onclick="whichGrade(this,'espar')">Deputy Director / analogous &amp; below</button>
+          <button type="button" class="which-b" onclick="whichGrade(this,'agree')">Director / analogous &amp; above</button>
+        </div>
+        <div class="which-out" id="whichOut" hidden></div>
       </div>
 
       <h3 style="color:var(--green-d);margin:24px 0 12px">Who signs what — the three tiers</h3>
@@ -2085,6 +2106,21 @@ function updateProg(){
   const pct=Math.round((visited.size/MODULES.length)*100);
   document.getElementById('progbar').style.width=pct+'%';
   document.getElementById('progpct').textContent=pct+'%';
+}
+
+/* "which applies to you?" picker (Tools & Law) */
+function whichGrade(btn,kind){
+  btn.parentElement.querySelectorAll('.which-b').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const out=document.getElementById('whichOut');if(!out)return;
+  out.hidden=false;
+  if(kind==='espar'){
+    out.className='which-out espar';
+    out.innerHTML='✅ <b>Staff Performance Appraisal — on E-SPAR.</b> Like most officers here — and the worked-example Schedule Officer — you agree SMART targets and competencies with your supervisor and complete the appraisal on the e-SPAR portal. <b>This training is for you.</b>';
+  }else{
+    out.className='which-out agree';
+    out.innerHTML='📄 <b>Performance Agreement.</b> Directors / analogous grades and above sign a Performance Agreement with their Chief Director (Chief Directors with the Head of the Civil Service, endorsed by Sector Ministers) — not the E-SPAR Staff Performance Appraisal. The cycle and SMART principles in this course still apply.';
+  }
 }
 
 /* role tabs */
