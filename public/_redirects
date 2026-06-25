@@ -1,0 +1,2 @@
+# Canonicalise to the apex host: send www -> non-www (preserve path), 301 permanent.
+https://www.espar-training.ohcsghana.org/* https://espar-training.ohcsghana.org/:splat 301

@@ -119,6 +119,19 @@ npx wrangler pages deploy public --project-name espar-training-template
 After configuring `CONFIG` and the WORKED EXAMPLE zone, re-run the deploy command
 to publish your institution's version.
 
+### Custom domain
+
+The live platform is served at **`espar-training.ohcsghana.org`** (with
+`www.` redirected to the apex host). The domain is **hardcoded in four places**
+because crawlers don't run the `CONFIG` script — if you re-brand or move domains,
+update all four:
+
+- the canonical / Open Graph / Twitter meta block in `public/index.html`
+  (between the `▼ Canonical domain` and `▲ end canonical/preview meta` comments),
+- `public/_redirects` (the `www` → apex redirect),
+- `public/robots.txt` (the `Sitemap:` line), and
+- `public/sitemap.xml` (the `<loc>`).
+
 ---
 
 ## Project layout
@@ -127,6 +140,9 @@ to publish your institution's version.
 public/index.html        The entire application (edit CONFIG + WORKED EXAMPLE here)
 public/favicon.png       Favicon (institution-agnostic)
 public/_headers          HTTP headers (institution-agnostic)
+public/_redirects        www -> apex canonical redirect (domain-specific)
+public/robots.txt        Crawler rules + sitemap pointer (domain-specific)
+public/sitemap.xml       Single-page sitemap (domain-specific)
 functions/api/rewrite.js Workers AI endpoint for the AI SMART-target rewrite
 wrangler.toml            Cloudflare Pages / Workers AI / KV configuration
 ```
