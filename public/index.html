@@ -207,13 +207,44 @@
   .q:last-child{margin-bottom:0}
   .q .qn{font-weight:700;color:var(--green-d);font-size:16px;margin-bottom:12px;display:flex;gap:10px}
   .q .qn span{background:var(--green);color:#fff;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;flex:none}
-  .opt{display:block;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:9px;
+  .opt{display:block;position:relative;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:9px;
     cursor:pointer;font-size:14.5px;transition:.15s;background:#fff}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
   .opt:hover{border-color:var(--green-l);background:#f3f9f5}
+  .opt.sel{border-color:var(--green);background:#f3f9f5;font-weight:600}
+  .opt:focus-within{outline:3px solid var(--green-l);outline-offset:2px}
   .opt.correct{border-color:var(--green);background:#e7f6ec;font-weight:600}
   .opt.wrong{border-color:var(--red);background:#fdeaec}
   .opt.locked{cursor:default;pointer-events:none}
   .opt .fb{float:right;font-weight:700}
+  .quiz-hint{margin-top:14px;text-align:center;color:var(--red);font-weight:600;font-size:14px;min-height:1.1em}
+
+  /* completion certificate */
+  .certwrap{margin-top:26px;border-top:1px dashed var(--line);padding-top:26px}
+  .cert-name-row{max-width:430px;margin:0 auto 20px;text-align:left}
+  .cert-name-row label{display:block;font-weight:600;color:var(--green-d);font-size:14px;margin-bottom:6px}
+  .cert-name-row input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+  .cert-name-row input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,107,63,.12)}
+  .cert{position:relative;max-width:640px;margin:0 auto;background:linear-gradient(180deg,#fffdf3,#fff);
+    border:2px solid var(--gold);border-radius:16px;padding:40px 34px 30px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.08)}
+  .cert::before{content:"";position:absolute;inset:8px;border:1px solid #e7d9a6;border-radius:11px;pointer-events:none}
+  .cert-seal{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--green);color:var(--gold);
+    display:grid;place-items:center;font-size:27px;box-shadow:0 4px 12px rgba(0,107,63,.3)}
+  .cert-k{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700;color:#b8860b;margin:0}
+  .cert-title{font-family:Georgia,serif;font-size:24px;color:var(--green-d);margin:6px 0 16px}
+  .cert-sub{color:#5a6a60;font-size:14px;margin:0 0 4px}
+  .cert-recipient{font-family:Georgia,serif;font-size:30px;color:var(--green-d);font-weight:700;
+    border-bottom:2px solid var(--gold);display:inline-block;padding:0 20px 6px;margin:2px 0 16px;min-width:240px}
+  .cert-body{color:#3a473f;font-size:15px;line-height:1.6;max-width:470px;margin:0 auto}
+  .cert-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;gap:16px;font-size:13px;color:#46524b}
+  .cert-foot b{display:block;color:var(--green-d)}
+  .cert-foot .cert-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#9aa49d}
+  @media print{
+    body.printing-cert{background:#fff}
+    body.printing-cert *{visibility:hidden}
+    body.printing-cert #certificate,body.printing-cert #certificate *{visibility:visible}
+    body.printing-cert #certificate{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:90%;max-width:640px;box-shadow:none}
+  }
 
   .result{text-align:center;padding:30px;display:none}
   .result.show{display:block}
@@ -1807,12 +1838,35 @@ else applyConfig();
       </div>
       <div style="text-align:center;margin-top:20px">
         <button class="btn green" id="submitQuiz" onclick="gradeQuiz()">Submit Answers</button>
+        <p class="quiz-hint" id="quizHint" role="status" aria-live="polite"></p>
       </div>
 
       <div class="quiz result" id="quizResult" style="margin-top:18px">
         <div class="score" id="scoreLine">0/8</div>
         <p id="resultMsg" style="font-size:17px;margin-bottom:18px"></p>
         <button class="btn ghost green" onclick="retryQuiz()">Try Again</button>
+
+        <div id="certWrap" class="certwrap" hidden>
+          <div class="cert-name-row">
+            <label for="certName">Enter your full name to personalise your certificate</label>
+            <input id="certName" type="text" autocomplete="name" placeholder="e.g. Ama Mensah" oninput="updateCertName()">
+          </div>
+          <div id="certificate" class="cert">
+            <div class="cert-seal" aria-hidden="true">★</div>
+            <p class="cert-k">Certificate of Completion</p>
+            <h3 class="cert-title">Staff Performance Appraisal &amp; e-SPAR Training</h3>
+            <p class="cert-sub">This is to certify that</p>
+            <p class="cert-recipient" id="certRecipient">—</p>
+            <p class="cert-body">has successfully completed the interactive training on the Staff Performance Appraisal System and e-SPAR for <b id="certInst">the institution</b>, passing the Knowledge Check with a score of <b id="certScore">—</b>.</p>
+            <div class="cert-foot">
+              <span><span class="cert-lbl">Date</span><b id="certDate">—</b></span>
+              <span style="text-align:right"><span class="cert-lbl">Issued by</span><b id="certOrg">—</b></span>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:16px">
+            <button class="btn green" id="printCert" type="button" onclick="printCertificate()" disabled>🖨 Print / Save as PDF</button>
+          </div>
+        </div>
       </div>
       <div class="footnav"><button class="btn ghost green" onclick="go(8)">← Back to lessons</button><span></span></div>
     </section>
@@ -1829,21 +1883,39 @@ else applyConfig();
 <script>
 /* ====== module config — order = display order, ch = data-ch id ====== */
 const MODULES = [
-  {t:"Welcome",          i:"★", ch:0},
-  {t:"Introduction",     i:"1", ch:1},
-  {t:"What is PM?",       i:"2", ch:2},
-  {t:"Tools & Law",       i:"3", ch:3},
-  {t:"The Cycle",         i:"4", ch:4},
-  {t:"7 Competencies",    i:"5", ch:5},
-  {t:"Scoring",           i:"6", ch:6},
-  {t:"Why E-SPAR?",       i:"7", ch:11},
-  {t:"E-SPAR System",     i:"8", ch:7},
-  {t:"Hands-On Practical",i:"9", ch:12},
-  {t:"Best Practice",     i:"10",ch:8},
-  {t:"Knowledge Check",   i:"?", ch:9}
+  {t:"Welcome",          i:"★", ch:0,  s:"welcome"},
+  {t:"Introduction",     i:"1", ch:1,  s:"introduction"},
+  {t:"What is PM?",       i:"2", ch:2,  s:"what-is-pm"},
+  {t:"Tools & Law",       i:"3", ch:3,  s:"tools-and-law"},
+  {t:"The Cycle",         i:"4", ch:4,  s:"the-cycle"},
+  {t:"7 Competencies",    i:"5", ch:5,  s:"competencies"},
+  {t:"Scoring",           i:"6", ch:6,  s:"scoring"},
+  {t:"Why E-SPAR?",       i:"7", ch:11, s:"why-espar"},
+  {t:"E-SPAR System",     i:"8", ch:7,  s:"espar-system"},
+  {t:"Hands-On Practical",i:"9", ch:12, s:"practical"},
+  {t:"Best Practice",     i:"10",ch:8,  s:"best-practice"},
+  {t:"Knowledge Check",   i:"?", ch:9,  s:"knowledge-check"}
 ];
 let current=0;
 const visited=new Set([0]);
+
+/* ---- progress persistence ---- */
+const PROG_LS='espar-progress-v1';
+let quizState={score:null,passed:false,answers:{},name:''};
+function loadProgress(){try{return JSON.parse(localStorage.getItem(PROG_LS)||'{}')||{};}catch(e){return {};}}
+function saveProgress(){try{localStorage.setItem(PROG_LS,JSON.stringify({v:Array.from(visited),quiz:quizState}));}catch(e){}}
+function restoreState(){
+  const s=loadProgress();
+  if(s.v&&s.v.length)s.v.forEach(function(x){visited.add(x);});
+  if(s.quiz)quizState=Object.assign({score:null,passed:false,answers:{},name:''},s.quiz);
+}
+/* ---- deep-link helpers ---- */
+function chToSlug(ch){const m=MODULES.find(function(x){return x.ch===ch;});return m?m.s:'';}
+function slugToCh(slug){const m=MODULES.find(function(x){return x.s===slug;});return m?m.ch:null;}
+function onHashChange(){
+  const ch=slugToCh((location.hash||'').replace('#',''));
+  if(ch!=null&&ch!==current)go(ch,true);
+}
 
 /* build sidebar */
 const navlist=document.getElementById('navlist');
@@ -1856,7 +1928,7 @@ MODULES.forEach((m)=>{
   navlist.appendChild(a);
 });
 
-function go(idx){
+function go(idx,fromHash){
   document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('show'));
   const ch=document.querySelector(`.chapter[data-ch="${idx}"]`);
   if(ch)ch.classList.add('show');
@@ -1867,6 +1939,11 @@ function go(idx){
     n.classList.toggle('done',visited.has(i)&&i!==idx);
   });
   updateProg();
+  saveProgress();
+  if(!fromHash){
+    const slug=chToSlug(idx);
+    if(slug&&location.hash!=='#'+slug)location.hash=slug;
+  }
   window.scrollTo({top:0,behavior:'smooth'});
   if(window.innerWidth<=860)closeNav();
 }
@@ -1941,36 +2018,50 @@ const QUESTIONS=[
    fb:"E-SPAR keeps it two-way: appraisees can state whether they agree with the appraiser's scores, and supervisors can view their comments."}
 ];
 let answered={};
+function setHint(msg){const h=document.getElementById('quizHint');if(h)h.textContent=msg||'';}
 function buildQuiz(){
   const box=document.getElementById('quizBox');box.innerHTML='';
   answered={};
   QUESTIONS.forEach((item,qi)=>{
     const q=document.createElement('div');q.className='q';
+    q.setAttribute('role','radiogroup');q.setAttribute('aria-labelledby','qn'+qi);
     let opts='';
-    item.o.forEach((opt,oi)=>{opts+=`<label class="opt" data-q="${qi}" data-o="${oi}" onclick="pick(${qi},${oi})">${opt}</label>`});
-    q.innerHTML=`<div class="qn"><span>${qi+1}</span>${item.q}</div>${opts}`;
+    item.o.forEach((opt,oi)=>{
+      opts+=`<label class="opt" data-q="${qi}" data-o="${oi}"><input type="radio" name="q${qi}" value="${oi}" onchange="pick(${qi},${oi})">${opt}</label>`;
+    });
+    q.innerHTML=`<div class="qn" id="qn${qi}"><span>${qi+1}</span>${item.q}</div>${opts}`;
     box.appendChild(q);
   });
+  setHint('');
 }
 function pick(qi,oi){
   if(document.getElementById('quizResult').classList.contains('show'))return;
   answered[qi]=oi;
-  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(o=>o.style.borderColor='');
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(o=>o.classList.remove('sel'));
   const sel=document.querySelector(`.opt[data-q="${qi}"][data-o="${oi}"]`);
-  sel.style.borderColor='var(--green)';sel.style.background='#f3f9f5';
+  if(sel)sel.classList.add('sel');
+  setHint('');
 }
-function gradeQuiz(){
+function gradeQuiz(silent){
   if(Object.keys(answered).length<QUESTIONS.length){
-    alert('Please answer all '+QUESTIONS.length+' questions first.');return;
+    const left=QUESTIONS.length-Object.keys(answered).length;
+    setHint('Please answer all '+QUESTIONS.length+' questions — '+left+' still to go.');
+    const miss=QUESTIONS.findIndex((_,qi)=>answered[qi]==null);
+    if(miss>-1){
+      const grp=document.getElementById('qn'+miss);if(grp)grp.scrollIntoView({behavior:'smooth',block:'center'});
+      const fr=document.querySelector('.opt[data-q="'+miss+'"] input');if(fr)fr.focus();
+    }
+    return;
   }
+  setHint('');
   let score=0;
   QUESTIONS.forEach((item,qi)=>{
     const opts=document.querySelectorAll(`.opt[data-q="${qi}"]`);
-    opts.forEach(o=>{o.classList.add('locked');o.style.background='';o.style.borderColor=''});
+    opts.forEach(o=>{o.classList.add('locked');o.classList.remove('sel');const r=o.querySelector('input');if(r){r.checked=false;r.disabled=true;}});
     const chosen=answered[qi];
     if(chosen===item.a)score++;
     opts[item.a].classList.add('correct');
-    opts[item.a].querySelector('.fb')||opts[item.a].insertAdjacentHTML('beforeend','<span class="fb">✓</span>');
+    if(!opts[item.a].querySelector('.fb'))opts[item.a].insertAdjacentHTML('beforeend','<span class="fb">✓</span>');
     if(chosen!==item.a){opts[chosen].classList.add('wrong');opts[chosen].insertAdjacentHTML('beforeend','<span class="fb">✗</span>');}
   });
   document.getElementById('submitQuiz').style.display='none';
@@ -1980,17 +2071,64 @@ function gradeQuiz(){
   document.getElementById('resultMsg').innerHTML=pass
     ? "🎉 Excellent! You've passed the Knowledge Check and completed the training."
     : "You scored "+score+"/"+QUESTIONS.length+". Review the lessons and try again — you need 6 to pass.";
+  quizState={score:score,passed:pass,answers:Object.assign({},answered),name:(quizState&&quizState.name)||''};
   if(pass){visited.add(9);updateProg();}
-  res.scrollIntoView({behavior:'smooth'});
+  showCert(pass,score);
+  saveProgress();
+  if(!silent)res.scrollIntoView({behavior:'smooth'});
 }
 function retryQuiz(){
   document.getElementById('quizResult').classList.remove('show');
   document.getElementById('submitQuiz').style.display='inline-flex';
+  const wrap=document.getElementById('certWrap');if(wrap)wrap.hidden=true;
+  quizState={score:null,passed:false,answers:{},name:(quizState&&quizState.name)||''};
+  saveProgress();
   buildQuiz();
 }
+/* restore a previously-passed quiz into its graded state (silent) */
+function restoreQuiz(){
+  if(quizState&&quizState.passed&&quizState.answers&&Object.keys(quizState.answers).length===QUESTIONS.length){
+    answered=Object.assign({},quizState.answers);
+    gradeQuiz(true);
+  }
+}
+/* ---- completion certificate ---- */
+function showCert(pass,score){
+  const wrap=document.getElementById('certWrap');if(!wrap)return;
+  if(!pass){wrap.hidden=true;return;}
+  let inst='your institution';
+  try{if(typeof CONFIG!=='undefined'&&CONFIG.brandSubtitle)inst=CONFIG.brandSubtitle;}catch(e){}
+  document.getElementById('certInst').textContent=inst;
+  document.getElementById('certOrg').textContent=inst;
+  document.getElementById('certScore').textContent=score+' / '+QUESTIONS.length;
+  document.getElementById('certDate').textContent=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  const ni=document.getElementById('certName');
+  if(ni&&quizState&&quizState.name)ni.value=quizState.name;
+  wrap.hidden=false;
+  updateCertName();
+}
+function updateCertName(){
+  const ni=document.getElementById('certName');const v=ni?ni.value.trim():'';
+  const r=document.getElementById('certRecipient');if(r)r.textContent=v||'—';
+  const btn=document.getElementById('printCert');if(btn)btn.disabled=!v;
+  if(quizState){quizState.name=v;saveProgress();}
+}
+function printCertificate(){
+  document.body.classList.add('printing-cert');
+  window.print();
+}
+window.addEventListener('afterprint',function(){document.body.classList.remove('printing-cert');});
 
+/* ---- boot: restore progress, route to deep-linked module ---- */
+restoreState();
 buildQuiz();
+restoreQuiz();
 updateScore();
+(function(){
+  const ch=slugToCh((location.hash||'').replace('#',''));
+  go(ch!=null?ch:0,true);
+})();
+window.addEventListener('hashchange',onHashChange);
 updateProg();
 </script>
 
