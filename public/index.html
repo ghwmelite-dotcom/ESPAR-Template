@@ -405,6 +405,27 @@
   .feat .fi{width:46px;height:46px;border-radius:12px;margin:0 auto 10px;display:grid;place-items:center;font-size:22px;
     background:#e7f3ec}
   .feat h5{font-family:'Segoe UI',sans-serif;font-size:13.5px;color:var(--green-d);line-height:1.3}
+  /* Why E-SPAR — "11 things" chips: tap-to-reveal */
+  .featx .feat{cursor:pointer;font:inherit;color:inherit;width:100%;display:block;text-align:center;-webkit-tap-highlight-color:transparent}
+  .featx .feat:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .featx .feat.open{transform:none}
+  .featx-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 14px;font-family:'Segoe UI',sans-serif}
+  .featx .featx-d{max-height:0;overflow:hidden;opacity:0;font-family:'Segoe UI',sans-serif;font-size:12.5px;line-height:1.5;
+    color:#42514a;text-align:left;transition:max-height .35s cubic-bezier(.22,1,.36,1),opacity .25s,margin-top .35s,padding-top .35s}
+  .featx .feat.open .featx-d{max-height:240px;opacity:1;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .featx-tap{font-family:'Segoe UI',sans-serif;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--green);margin-top:9px}
+  .featx .feat.open .featx-tap{display:none}
+  .featx .featx-star .featx-d{color:rgba(255,255,255,.92)}
+  .featx .featx-star.open .featx-d{border-top-color:rgba(255,255,255,.25)}
+  .featx .featx-star .featx-tap{color:rgba(255,255,255,.85)}
+  @media(prefers-reduced-motion:reduce){.featx .featx-d{transition:none}}
+  /* E-SPAR roles — chips: tap-to-reveal */
+  .feat.tapr{cursor:pointer}
+  .feat.tapr:focus-visible{outline:2px solid var(--green-d);outline-offset:2px}
+  .feat .frole{font-family:'Segoe UI',sans-serif;font-size:12.5px;color:var(--ink);line-height:1.45;
+    text-align:left;margin:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .28s ease,opacity .2s ease,margin .28s ease}
+  .feat.tapr.open .frole{max-height:160px;opacity:1;margin-top:10px}
+  .feat.tapr.open{border-color:var(--green-l)}
 
   /* ===== role tabs ===== */
   .herologo{width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);
@@ -455,6 +476,14 @@
   .who.sup{background:#e7f6ec;color:var(--green-d)}
   .who.app{background:#fff3cf;color:#7a5c00}
   .who.dir{background:#fbe3e6;color:var(--red-d)}
+  .pwk-intro{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);
+    border-radius:14px;padding:16px 20px;margin:4px 0 26px;box-shadow:var(--shadow)}
+  .pwk-lead{font-size:14.5px;line-height:1.6;color:var(--ink);margin:0 0 12px}
+  .pwk-lead .pwk-i{font-size:18px;margin-right:4px}
+  .pwk-legend{display:flex;flex-wrap:wrap;gap:8px 16px}
+  .pwk-leg{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .pwk-leg .who{align-self:center}
+  .pwk-leg b{color:var(--green-d)}
 
   /* ===== sample data for the practical ===== */
   .targets{margin:4px 0 28px}
@@ -985,15 +1014,16 @@ else applyConfig();
       </div>
 
       <h3 style="color:var(--green-d);margin:28px 0 12px">Who uses E-SPAR? — eight end-user categories</h3>
+      <p class="lead" style="font-size:15px;margin:0 0 12px">Tap any role to see what it actually does in e-SPAR.</p>
       <div class="feats">
-        <div class="feat"><div class="fi">👔</div><h5>HR</h5></div>
-        <div class="feat"><div class="fi">🧑‍💼</div><h5>Appraiser</h5></div>
-        <div class="feat"><div class="fi">🙋</div><h5>Appraisee</h5></div>
-        <div class="feat"><div class="fi">⚙️</div><h5>System Administrator</h5></div>
-        <div class="feat"><div class="fi">🛠️</div><h5>IT Support</h5></div>
-        <div class="feat"><div class="fi">🏛️</div><h5>Chief Director</h5></div>
-        <div class="feat"><div class="fi">📈</div><h5>Management</h5></div>
-        <div class="feat"><div class="fi">🧭</div><h5>Director</h5></div>
+        <div class="feat tapr" role="button" tabindex="0" aria-expanded="false" onclick="roleFlip(this)" onkeydown="roleKey(event,this)"><div class="fi">👔</div><h5>HR</h5><p class="frole">Assigns officers to directorates, activates accounts and resets passwords for the whole institution.</p></div>
+        <div class="feat tapr" role="button" tabindex="0" aria-expanded="false" onclick="roleFlip(this)" onkeydown="roleKey(event,this)"><div class="fi">🧑‍💼</div><h5>Appraiser</h5><p class="frole">The Schedule Officer's supervisor — confirms targets, then scores Targets/Q and Competencies/C each stage.</p></div>
+        <div class="feat tapr" role="button" tabindex="0" aria-expanded="false" onclick="roleFlip(this)" onkeydown="roleKey(event,this)"><div class="fi">🙋</div><h5>Appraisee</h5><p class="frole">The officer being appraised — e.g. our Schedule Officer building the 88/100 (54/60 + 34/40) record.</p></div>
+        <div class="feat tapr" role="button" tabindex="0" aria-expanded="false" onclick="roleFlip(this)" onkeydown="roleKey(event,this)"><div class="fi">⚙️</div><h5>System Administrator</h5><p class="frole">Configures appraisal cycles and grade settings so only Deputy Director and below appear in e-SPAR.</p></div>
+        <div class="feat tapr" role="button" tabindex="0" aria-expanded="false" onclick="roleFlip(this)" onkeydown="roleKey(event,this)"><div class="fi">🛠️</div><h5>IT Support</h5><p class="frole">First port of call for login, lock-out and portal-release problems on ohcsgh.web.app.</p></div>
+        <div class="feat tapr" role="button" tabindex="0" aria-expanded="false" onclick="roleFlip(this)" onkeydown="roleKey(event,this)"><div class="fi">🏛️</div><h5>Chief Director</h5><p class="frole">Heads the institution — oversees overall appraisal completion and signs off institution-wide outcomes.</p></div>
+        <div class="feat tapr" role="button" tabindex="0" aria-expanded="false" onclick="roleFlip(this)" onkeydown="roleKey(event,this)"><div class="fi">📈</div><h5>Management</h5><p class="frole">Reads grade analytics and training needs to guide personnel planning and development decisions.</p></div>
+        <div class="feat tapr" role="button" tabindex="0" aria-expanded="false" onclick="roleFlip(this)" onkeydown="roleKey(event,this)"><div class="fi">🧭</div><h5>Director</h5><p class="frole">Heads a directorate — maps supervisors to appraisees and defines the directorate's focus areas.</p></div>
       </div>
 
       <h3 style="color:var(--green-d);margin:28px 0 12px">Explore what each role can do — tap a tab</h3>
@@ -1081,19 +1111,20 @@ else applyConfig();
       </div>
 
       <h3 style="color:var(--green-d);margin:30px 0 14px">11 things you must know about E-SPAR</h3>
-      <div class="feats">
-        <div class="feat"><div class="fi">🔒</div><h5>Confidentiality is assured</h5></div>
-        <div class="feat"><div class="fi">🔑</div><h5>Unique log-in for all</h5></div>
-        <div class="feat"><div class="fi">🚫</div><h5>No impersonation</h5></div>
-        <div class="feat"><div class="fi">😊</div><h5>User friendliness</h5></div>
-        <div class="feat"><div class="fi">📋</div><h5>Compulsory for all Civil Service staff</h5></div>
-        <div class="feat"><div class="fi">🤝</div><h5>Support for all stakeholders</h5></div>
-        <div class="feat"><div class="fi">🌍</div><h5>Service-wide visibility</h5></div>
-        <div class="feat"><div class="fi">⏱️</div><h5>Real-time monitoring</h5></div>
-        <div class="feat"><div class="fi">🔔</div><h5>Improved notifications</h5></div>
-        <div class="feat"><div class="fi">📊</div><h5>Improved reporting</h5></div>
-        <div class="feat"><div class="fi">🔎</div><h5>Improved auditing</h5></div>
-        <div class="feat" style="background:linear-gradient(135deg,var(--green-d),var(--green));border:none"><div class="fi" style="background:rgba(255,255,255,.2)">⭐</div><h5 style="color:#fff">All in one secure platform</h5></div>
+      <p class="featx-hint">Tap any card to see what it means for you.</p>
+      <div class="feats featx">
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">🔒</div><h5>Confidentiality is assured</h5><div class="featx-d">Your scores, comments and ratings are visible only to the people in your appraisal — appraisee, appraiser and HR — not to the wider office.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">🔑</div><h5>Unique log-in for all</h5><div class="featx-d">Every officer gets their own credentials at ohcsgh.web.app, so every entry is tied to a named, accountable individual.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">🚫</div><h5>No impersonation</h5><div class="featx-d">Because each log-in is personal, an appraiser cannot fill in an appraisee's self-assessment, and no one can sign off in another person's name.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">😊</div><h5>User friendliness</h5><div class="featx-d">Guided, step-by-step screens walk you through planning, mid-year review and end-of-year — no more guessing how to fill the form.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">📋</div><h5>Compulsory for all Civil Service staff</h5><div class="featx-d">e-SPAR is mandatory for Deputy Director grade and below; senior grades are appraised through Performance Agreements instead.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">🤝</div><h5>Support for all stakeholders</h5><div class="featx-d">HR, appraisers, appraisees, IT support and administrators each have a role and help built into the system.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">🌍</div><h5>Service-wide visibility</h5><div class="featx-d">Management can see appraisal progress across directorates and ministries in one place, instead of chasing paper file by file.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">⏱️</div><h5>Real-time monitoring</h5><div class="featx-d">Submissions and approvals update instantly, so a late stage is visible the moment a deadline passes — not months later.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">🔔</div><h5>Improved notifications</h5><div class="featx-d">The system prompts you when it is your turn to act — for example when your appraiser has sent the form back for your input.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">📊</div><h5>Improved reporting</h5><div class="featx-d">Scores are totalled automatically — a Schedule Officer's 54/60 on Targets and 34/40 on Competencies roll straight up to 88/100, with no manual arithmetic.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat" onclick="featxToggle(this)"><div class="fi">🔎</div><h5>Improved auditing</h5><div class="featx-d">Every action is time-stamped and traceable, so disputes can be checked against a clear record rather than memory.</div><div class="featx-tap">Tap to learn more →</div></button>
+        <button type="button" class="feat featx-star" onclick="featxToggle(this)" style="background:linear-gradient(135deg,var(--green-d),var(--green));border:none"><div class="fi" style="background:rgba(255,255,255,.2)">⭐</div><h5 style="color:#fff">All in one secure platform</h5><div class="featx-d">Planning, monitoring, review and assessment all live in one secure portal — practise free at ohcs-espar.web.app before doing it live.</div><div class="featx-tap">Tap to learn more →</div></button>
       </div>
       <div class="footnav"><button class="btn ghost green" onclick="go(6)">← Back</button><button class="btn green" onclick="go(7)">Next: The System &amp; Roles →</button></div>
     </section>
@@ -1978,6 +2009,16 @@ else applyConfig();
       </div><!-- /#workedExample -->
       <!-- ▲ END WORKED EXAMPLE -->
 
+      <div class="pwk-intro">
+        <p class="pwk-lead"><span class="pwk-i">🗺️</span> <b>How the full cycle flows through the portal.</b> The worked example above showed you what good entries <i>look like</i>. The four phases below show the <b>order events actually happen</b> in e-SPAR — from setup, through Planning (January) and the Mid-Year Review (July), to End-of-Year (December). Each step is tagged with <b>who does it</b>.</p>
+        <div class="pwk-legend">
+          <span class="pwk-leg"><span class="who hr">HR</span> sets up accounts &amp; structure</span>
+          <span class="pwk-leg"><span class="who dir">Director</span> maps supervisors &amp; focus areas</span>
+          <span class="pwk-leg"><span class="who sup">Supervisor</span> releases the portal, reviews &amp; scores</span>
+          <span class="pwk-leg"><span class="who app">Appraisee</span> — <b>this is you</b> in the practical</span>
+        </div>
+      </div>
+
       <div class="phase">
         <div class="phase-h"><div class="pn" style="background:#1b5fae">0</div><h3>Setup — HR &amp; Director</h3></div>
         <div class="steps">
@@ -2191,6 +2232,12 @@ function whichGrade(btn,kind){
     out.innerHTML='📄 <b>Performance Agreement.</b> Directors / analogous grades and above sign a Performance Agreement with their Chief Director (Chief Directors with the Head of the Civil Service, endorsed by Sector Ministers) — not the E-SPAR Staff Performance Appraisal. The cycle and SMART principles in this course still apply.';
   }
 }
+
+/* Why E-SPAR — "11 things" chips: tap to reveal */
+function featxToggle(el){el.classList.toggle('open');}
+/* E-SPAR roles — chips: tap to reveal (keyboard accessible) */
+function roleFlip(el){var o=el.classList.toggle('open');el.setAttribute('aria-expanded',o);}
+function roleKey(e,el){if(e.key==='Enter'||e.key===' '){e.preventDefault();roleFlip(el);}}
 
 /* role tabs */
 function roleTab(btn,id){
