@@ -225,6 +225,12 @@
   .slider-row{margin-top:22px}
   .slider-row label{font-size:14px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:6px}
   input[type=range]{width:100%;accent-color:var(--green)}
+  .sc-eg-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+  .sc-eg{border:1.5px solid var(--green-l);background:#fff;color:var(--green-d);border-radius:10px;padding:9px 14px;
+    font-size:13.5px;font-weight:700;cursor:pointer;font-family:'Segoe UI',sans-serif;transition:.15s}
+  .sc-eg:hover{background:#eef7ef}
+  .sc-eg:focus-visible{outline:3px solid var(--green-l);outline-offset:2px}
+  .sc-eg-note{font-size:13px;color:var(--muted)}
 
   /* roles */
   .roleflow{display:flex;flex-direction:column;gap:0}
@@ -952,6 +958,10 @@ else applyConfig();
         <div class="slider-row">
           <label>Competencies score (0–40) <span id="cl">40</span></label>
           <input type="range" min="0" max="40" value="40" id="compSlider" oninput="updateScore()">
+        </div>
+        <div class="sc-eg-row">
+          <button type="button" class="sc-eg" onclick="scoreExample()">📋 Load the worked example</button>
+          <span class="sc-eg-note">See the directorate officer's real result — <b>Q 54 + C 34 = 88 / 100</b>.</span>
         </div>
       </div>
 
@@ -2217,6 +2227,12 @@ function updateScore(){
   const pDeg=(p/100)*360, cDeg=((p+c)/100)*360;
   document.getElementById('donut').style.background=
     `conic-gradient(var(--green) 0deg ${pDeg}deg, var(--gold) ${pDeg}deg ${cDeg}deg, #e7ede9 ${cDeg}deg 360deg)`;
+}
+/* load the worked-example officer's real end-year scores into the scorer */
+function scoreExample(){
+  const p=document.getElementById('perfSlider'), c=document.getElementById('compSlider');
+  if(p)p.value=54; if(c)c.value=34;
+  updateScore();
 }
 
 /* ====== QUIZ ====== */
