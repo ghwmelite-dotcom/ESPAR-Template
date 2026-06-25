@@ -1,20 +1,21 @@
-# E-SPAR Interactive Training — Configurable Institution Template
+# E-SPAR Interactive Training — Configurable Institution Platform
 
-A self-contained, single-file interactive training on the **Staff Performance
-Appraisal System** and **e-SPAR** for officers of the Ghana Civil Service.
+A self-contained, single-file interactive training platform on the **Staff
+Performance Appraisal System** and **e-SPAR** for officers of the Ghana Civil
+Service.
 
-This is the **re-brandable template** version of the OASL e-SPAR training. The
-appraisal mechanics (the 7 competencies, scoring, the appraisal cycle, quizzes,
-and the AI SMART-target rewrite) are identical across the whole Civil Service and
-are fixed. Only the institution **identity**, **mandate**, the **welcome line**,
-and the **worked example** change from one institution to the next — and almost
-all of that is driven by a single `CONFIG` block.
+This is a finished, ready-to-deploy platform. The appraisal mechanics (the 7
+competencies, scoring, the appraisal cycle, quizzes, and the AI SMART-target
+rewrite) are identical across the whole Civil Service and are fixed. Only the
+institution **identity**, **mandate**, the **welcome line**, and the **worked
+example** are configured per institution — and almost all of that is driven by a
+single `CONFIG` block.
 
 The whole application is one file: `public/index.html`. There is no build step.
 
 ---
 
-## How to re-brand for your institution
+## Configuring the platform for an institution
 
 There are exactly **two** places to edit:
 
@@ -51,7 +52,7 @@ DOM and all event listeners — nothing else needs to change.
 | `welcome` | The hero date/welcome banner line (HTML allowed). |
 | `footer` | The site footer line (HTML allowed). |
 
-To re-brand, edit the values in `CONFIG`. Fields whose markup uses
+To configure, edit the values in `CONFIG`. Fields whose markup uses
 `data-cfg-html` (`serviceObjective`, `welcome`, `footer`) may contain inline
 HTML such as `<b>` or `<span>`; the rest are plain text.
 
@@ -71,7 +72,7 @@ Find it in `public/index.html` between the comments:
 <!-- ▲ END WORKED EXAMPLE -->
 ```
 
-The template ships with a **Schedule Officer in a directorate** persona built
+The platform ships with a **Schedule Officer in a directorate** persona built
 around five focus areas:
 
 1. **Core Mandate Delivery**
@@ -104,7 +105,7 @@ works offline.
 
 ## Deploy (Cloudflare Pages)
 
-This template deploys to the Cloudflare Pages project
+The platform deploys to the Cloudflare Pages project
 **`espar-training-template`** via direct upload:
 
 ```bash
@@ -115,8 +116,8 @@ npx wrangler pages deploy public --project-name espar-training-template
 > `CLOUDFLARE_ACCOUNT_ID` in your environment to the target account before
 > running wrangler (see the note in `wrangler.toml`).
 
-After editing `CONFIG` and the WORKED EXAMPLE zone, re-run the deploy command to
-publish your institution's version.
+After configuring `CONFIG` and the WORKED EXAMPLE zone, re-run the deploy command
+to publish your institution's version.
 
 ---
 
