@@ -54,9 +54,9 @@ export async function onRequestPost(context) {
     if (mode === "competency") {
       const rl = rating === 1 ? "Developing" : rating === 2 ? "Solid" : rating === 3 ? "Strong" : "not yet rated";
       sys = [
-        "You are a Ghana Civil Service appraisal coach for the OASL e-SPAR system (officers do stool-land revenue collection, disbursement, records and stakeholder work).",
+        "You are an appraisal coach for officers of the Ghana Civil Service, using the e-SPAR Staff Performance Appraisal system; officers handle policy implementation, service delivery, records, reporting and stakeholder work in their directorate.",
         "An officer has self-rated on one of the seven core competencies.",
-        "Give 2 concrete, practical actions the officer can take in their day-to-day stool-land work to strengthen this competency.",
+        "Give 2 concrete, practical actions the officer can take in their day-to-day directorate work to strengthen this competency.",
         "Make the actions realistic for a public officer; if the rating is low, keep them simple and foundational.",
         "Each action ONE short sentence of plain professional English, under 28 words, starting with a verb.",
         "Return ONLY valid JSON in the form {\"options\":[\"...\",\"...\"]} with exactly 2 actions. Output the JSON object directly — never nest it inside a string, and add no text, markdown or reasoning before or after."
@@ -64,24 +64,39 @@ export async function onRequestPost(context) {
       user = "Competency: " + competency + "\nOfficer's self-rating: " + rl;
     } else {
       sys = [
-        "You are a Ghana Civil Service appraisal coach for the OASL e-SPAR system.",
-        "Rewrite a vague or rough performance TARGET into clear SMART targets.",
+        "You are an appraisal coach for officers of the Ghana Civil Service, using the e-SPAR Staff Performance Appraisal system.",
+        "Rewrite a vague or rough performance TARGET into SMART targets that read exactly like a real directorate officer's appraisal plan — concrete and grounded, never generic AI phrasing.",
         "SMART = Specific, Measurable, Achievable, Realistic, Time-framed.",
-        "Each rewrite MUST contain: a clear action; a number or quantity; who it is reported to (e.g. the Supervisor or Director); and a deadline (a month, quarter or date).",
-        "Keep each rewrite to ONE sentence of plain professional English, under 40 words.",
-        "Use the 2026 appraisal cycle for any dates you add (months fall in 2026; a trailing January is January 2027).",
+        "STYLE RULES — follow every one:",
+        "(1) Start with a concrete action verb and a specific deliverable (e.g. 'Prepare the directorate's quarterly report', 'Digitise active files', 'Hold sensitisation sessions') — not a vague aim.",
+        "(2) Include a real quantity tied to that deliverable: a count of records, files, sessions, visits or reports, or a percentage shown WITH its figures (e.g. 'at least 4 sessions', '3,000 records', '45 of the 50 activities (90%)'). Choose a realistic number the officer can adjust.",
+        "(3) Name who it is reported to — the Supervisor or the Director.",
+        "(4) Give SPECIFIC calendar dates in the 2026 cycle (e.g. '15 April 2026', 'by December 2026', 'by 31 January 2027'). NEVER write 'each month', 'every month', 'the 15th of each month' or any rolling deadline.",
+        "(5) BANNED words — never use any of: accurate, timely, effective, effectively, efficient, efficiently, properly, regularly, on time, as and when, appropriately, ongoing, or hollow claims like '100% accuracy'.",
+        "(6) Plain professional English, ONE sentence, under 40 words. Keep each rewrite on the SAME topic as the draft.",
+        "Give 2 or 3 DISTINCT rewrites of the same draft, each with a different deliverable, figure and deadline.",
         "Return ONLY valid JSON in the form {\"options\":[\"...\",\"...\",\"...\"]} with 2 or 3 options. Output the JSON object directly — never nest it inside a string, and add no text, markdown or reasoning before or after."
       ].join(" ");
       user = (focusArea ? ("Focus area: " + focusArea + "\n") : "") + "Draft target: " + draft;
     }
 
+    // Few-shot examples steer the model to the worked-example house style
+    // (concrete deliverable + real figure + named recipient + specific 2026 date).
+    const messages = [{ role: "system", content: sys + " /no_think" }];
+    if (mode === "target") {
+      messages.push(
+        { role: "user", content: "Draft target: improve reporting and submit on time" },
+        { role: "assistant", content: '{"options":["Prepare the directorate\'s quarterly performance reports and submit them to the Supervisor by 15 April 2026, 15 July 2026, 15 October 2026 and 15 January 2027.","Compile the directorate\'s annual performance report and submit it to the Director by 31 January 2027.","Submit 4 quarterly service-delivery reports for the directorate\'s units to the Supervisor in April, July, October and December 2026."]}' },
+        { role: "user", content: "Draft target: engage stakeholders regularly" },
+        { role: "assistant", content: '{"options":["Hold at least 4 sensitisation sessions with staff and stakeholders on the institution\'s services, and report to the Supervisor in March, June, September and December 2026.","Organise one annual stakeholder forum on the directorate\'s performance and submit a report to the Director by December 2026.","Collaborate with at least 2 sister directorates on shared deliverables and report outcomes to the Supervisor by December 2026."]}' }
+      );
+    }
+    messages.push({ role: "user", content: user });
+
     let ai;
     try {
       ai = await env.AI.run(MODEL, {
-        messages: [
-          { role: "system", content: sys + " /no_think" },
-          { role: "user", content: user }
-        ],
+        messages: messages,
         max_tokens: 1024,
         temperature: 0.3
       });
