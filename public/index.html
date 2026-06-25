@@ -239,11 +239,58 @@
   .cert-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;gap:16px;font-size:13px;color:#46524b}
   .cert-foot b{display:block;color:var(--green-d)}
   .cert-foot .cert-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#9aa49d}
+  /* My SMART workbook */
+  .wbook{margin:22px 0 4px;border:1.5px solid var(--green-l);border-radius:16px;padding:22px 22px 20px;background:#f7fbf8}
+  .wbook-h{display:flex;align-items:center;gap:10px}
+  .wbook-h .sb-i{font-size:20px}
+  .wbook-h h3{margin:0;font-size:17px;color:var(--green-d)}
+  .wbook-count{margin-left:auto;font-size:12px;font-weight:700;color:#5a6a60;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .wbook-sub{font-size:13px;color:#5a6a60;margin:8px 0 14px}
+  .wbook-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+  .wbook-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .wbook-item .wb-n{flex:none;width:22px;height:22px;border-radius:6px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+  .wbook-item .wb-t{flex:1;font-size:14px;color:#283b30;line-height:1.5}
+  .wbook-item .wb-del{flex:none;border:0;background:none;cursor:pointer;color:#b0263a;font-size:18px;line-height:1;padding:2px 6px;border-radius:6px}
+  .wbook-item .wb-del:hover{background:#fdeaec}
+  .wbook-empty{font-size:13px;color:#7a857d;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:14px;text-align:center;margin:0 0 12px}
+  .wbook-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .wbook-clear{background:#fff;color:#b0263a;border:1.5px solid #f1c2c8}
+  .wbook-clear:hover{background:#fdeaec}
+  .sb-save{background:var(--green);color:#fff}
+  .sb-save:hover{background:var(--green-d)}
+  .wb-print-area{position:fixed;left:-10000px;top:0;width:680px}
+  .wb-print-area h2{font-family:Georgia,serif;color:var(--green-d);margin:0 0 4px}
+  .wb-print-area .wbp-meta{color:#5a6a60;font-size:13px;margin:0 0 16px}
+  .wb-print-area ol{padding-left:22px;line-height:1.6}
+  .wb-print-area li{margin-bottom:10px}
+
+  /* worked-example print toolbar */
+  .we-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+  .we-toolbar .we-note{font-size:12.5px;color:#5a6a60}
+
   @media print{
     body.printing-cert{background:#fff}
     body.printing-cert *{visibility:hidden}
     body.printing-cert #certificate,body.printing-cert #certificate *{visibility:visible}
     body.printing-cert #certificate{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:90%;max-width:640px;box-shadow:none}
+
+    body.printing-wb *{visibility:hidden}
+    body.printing-wb #wbPrintArea,body.printing-wb #wbPrintArea *{visibility:visible}
+    body.printing-wb #wbPrintArea{position:absolute;left:0;top:0;width:100%;height:auto}
+
+    body.printing-we *{visibility:hidden}
+    body.printing-we #workedExample,body.printing-we #workedExample *{visibility:visible}
+    body.printing-we #workedExample{position:absolute;left:0;top:0;width:100%}
+    body.printing-we #workedExample .mypanel{display:block!important}
+    body.printing-we #workedExample .tmore-b{max-height:none!important;overflow:visible!important}
+    body.printing-we #workedExample .mytabs,
+    body.printing-we #workedExample .we-toolbar,
+    body.printing-we #workedExample .smartdemo,
+    body.printing-we #workedExample .sbuild,
+    body.printing-we #workedExample .wbook,
+    body.printing-we #workedExample .pstage-mark,
+    body.printing-we #workedExample .tmore-h,
+    body.printing-we #workedExample .copybtn{display:none!important}
   }
 
   .result{text-align:center;padding:30px;display:none}
@@ -1129,6 +1176,11 @@ else applyConfig();
       </div>
 
       <!-- ▼ WORKED EXAMPLE — edit freely for your institution -->
+      <div id="workedExample">
+      <div class="we-toolbar">
+        <button type="button" class="sb-btn sb-copy" id="printWE">🖨 Print this worked example</button>
+        <span class="we-note">A clean handout of the full Planning → Mid-Year → End-of-Year journey.</span>
+      </div>
       <div class="targets">
         <h3 class="th">Sample data for the practical</h3>
         <p class="sub">Setting up the Planning phase in the portal has three steps. Use the sample data below as you complete each one.</p>
@@ -1221,8 +1273,24 @@ else applyConfig();
             </div>
             <div class="sb-actions">
               <button type="button" class="sb-btn sb-copy" id="sbCopy">Copy cleaned target</button>
+              <button type="button" class="sb-btn sb-save" id="sbSaveWb">➕ Save to workbook</button>
               <span class="sb-feedback" id="sbFeedback"></span>
             </div>
+          </div>
+        </div>
+
+        <!-- My SMART workbook -->
+        <div class="wbook" id="wbook">
+          <div class="wbook-h"><div class="sb-i">📑</div><h3>My SMART workbook</h3><span class="wbook-count" id="wbCount">0 saved</span></div>
+          <p class="wbook-sub">Targets you save here stay on this device. Build your real appraisal plan, then export it to copy, download or print.</p>
+          <ul class="wbook-list" id="wbList"></ul>
+          <p class="wbook-empty" id="wbEmpty">No targets saved yet. Generate or build a target above, then tap <b>Save to workbook</b>.</p>
+          <div class="wbook-acts">
+            <button type="button" class="sb-btn sb-copy" id="wbCopyAll">⧉ Copy all</button>
+            <button type="button" class="sb-btn sb-copy" id="wbDownload">⬇ Download .txt</button>
+            <button type="button" class="sb-btn sb-copy" id="wbPrint">🖨 Print</button>
+            <button type="button" class="sb-btn wbook-clear" id="wbClear">Clear all</button>
+            <span class="sb-feedback" id="wbFeedback"></span>
           </div>
         </div>
 
@@ -1755,6 +1823,7 @@ else applyConfig();
           <div class="eycomment"><span class="who">Appraisee's comment</span>I have reviewed my scores and my supervisor's comments and I am in agreement with the assessment. I am grateful for the recognition of my work on the work programme and staff training, and I accept the observation on records digitisation, which I will prioritise and complete in the first quarter of the coming year. I welcome the recommended trainings and look forward to undertaking them.</div>
         </div>
       </div>
+      </div><!-- /#workedExample -->
       <!-- ▲ END WORKED EXAMPLE -->
 
       <div class="phase">
@@ -1880,6 +1949,9 @@ else applyConfig();
   </div>
 </footer>
 
+<!-- off-screen container used only when printing the SMART workbook -->
+<div id="wbPrintArea" class="wb-print-area" aria-hidden="true"></div>
+
 <script>
 /* ====== module config — order = display order, ch = data-ch id ====== */
 const MODULES = [
@@ -1901,13 +1973,13 @@ const visited=new Set([0]);
 
 /* ---- progress persistence ---- */
 const PROG_LS='espar-progress-v1';
-let quizState={score:null,passed:false,answers:{},name:''};
+let quizState={score:null,passed:false,answers:{},instance:null,name:''};
 function loadProgress(){try{return JSON.parse(localStorage.getItem(PROG_LS)||'{}')||{};}catch(e){return {};}}
 function saveProgress(){try{localStorage.setItem(PROG_LS,JSON.stringify({v:Array.from(visited),quiz:quizState}));}catch(e){}}
 function restoreState(){
   const s=loadProgress();
   if(s.v&&s.v.length)s.v.forEach(function(x){visited.add(x);});
-  if(s.quiz)quizState=Object.assign({score:null,passed:false,answers:{},name:''},s.quiz);
+  if(s.quiz)quizState=Object.assign({score:null,passed:false,answers:{},instance:null,name:''},s.quiz);
 }
 /* ---- deep-link helpers ---- */
 function chToSlug(ch){const m=MODULES.find(function(x){return x.ch===ch;});return m?m.s:'';}
@@ -1991,7 +2063,8 @@ function updateScore(){
 }
 
 /* ====== QUIZ ====== */
-const QUESTIONS=[
+/* Question bank — each attempt draws QUIZ_PICK at random, with options shuffled. */
+const QUIZ_BANK=[
   {q:"How often does Performance Management happen?",
    o:["Once a year, at the end","It is a continuous process throughout the year","Only when there is a problem","Every two years"],a:1,
    fb:"PM is a continuous process of planning, monitoring, reviewing and assessing."},
@@ -2015,14 +2088,49 @@ const QUESTIONS=[
    fb:"The live e-SPAR portal is ohcsgh.web.app. The training portal — ohcs-espar.web.app — is only for practice."},
   {q:"At the end-of-year phase, what can the appraisee do about the appraiser's scores?",
    o:["Nothing — scores are final and silent","State whether they agree or disagree with the scores","Change the scores themselves","Email HR to override them"],a:1,
-   fb:"E-SPAR keeps it two-way: appraisees can state whether they agree with the appraiser's scores, and supervisors can view their comments."}
+   fb:"E-SPAR keeps it two-way: appraisees can state whether they agree with the appraiser's scores, and supervisors can view their comments."},
+  {q:"What does the 'SMART' in a SMART target stand for?",
+   o:["Specific, Measurable, Achievable, Realistic, Time-framed","Simple, Modern, Accurate, Reviewed, Tidy","Strategic, Measurable, Agreed, Reported, Tracked","Specific, Manageable, Auditable, Realistic, Timed"],a:0,
+   fb:"SMART = Specific, Measurable, Achievable, Realistic, Time-framed."},
+  {q:"How many core competencies are assessed at the end-of-year?",
+   o:["Five","Six","Seven","Ten"],a:2,
+   fb:"Seven core competencies are assessed, together worth 40 marks."},
+  {q:"Where should your SMART targets be drawn from?",
+   o:["Whatever tasks you enjoy most","Your unit's action plan and your job description","A fixed national list set by HR","Last year's targets, left unchanged"],a:1,
+   fb:"Targets flow from the unit/directorate action plan and your job description."},
+  {q:"In which month is the Performance Planning phase carried out?",
+   o:["January","April","July","December"],a:0,
+   fb:"Planning is in January, Mid-Year Review in July, End-of-Year Assessment in December."},
+  {q:"Which officers use Performance Agreements rather than e-SPAR?",
+   o:["Deputy Directors and below","National Service personnel","Chief Directors and other senior grades","Newly recruited officers"],a:2,
+   fb:"Senior grades such as Chief Directors use Performance Agreements; Deputy Director/analogous and below use e-SPAR."},
+  {q:"What is the main purpose of the mid-year review?",
+   o:["To finalise the year's scores","To honestly assess progress and adjust targets, timelines and support","To set brand-new targets unrelated to the plan","To issue the completion certificate"],a:1,
+   fb:"Mid-year outcomes must feed back into the targets and timelines — the cycle is a loop, not a straight line."},
+  {q:"As good practice, what should happen before the supervisor releases the portal?",
+   o:["Nothing — release it straight away","A planning discussion between appraiser and appraisee","HR must approve each individual target","The appraisee must score themselves first"],a:1,
+   fb:"A discussion first avoids correction overload when the plan is reviewed."},
+  {q:"Competencies are worth how many of the 100 end-of-year marks?",
+   o:["20","40","50","60"],a:1,
+   fb:"Targets carry 60 marks and competencies 40."}
 ];
+const QUIZ_PICK=8;        // questions drawn per attempt
+let currentQuiz=[];       // the active, shuffled set
 let answered={};
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
+function pickQuiz(){
+  return shuffle(QUIZ_BANK.slice()).slice(0,QUIZ_PICK).map(function(it){
+    const opts=it.o.map(function(text,idx){return {text:text,correct:idx===it.a};});
+    shuffle(opts);
+    return {q:it.q,o:opts.map(function(x){return x.text;}),a:opts.findIndex(function(x){return x.correct;}),fb:it.fb};
+  });
+}
 function setHint(msg){const h=document.getElementById('quizHint');if(h)h.textContent=msg||'';}
-function buildQuiz(){
+function buildQuiz(instance){
+  currentQuiz=(instance&&instance.length)?instance:pickQuiz();
   const box=document.getElementById('quizBox');box.innerHTML='';
   answered={};
-  QUESTIONS.forEach((item,qi)=>{
+  currentQuiz.forEach((item,qi)=>{
     const q=document.createElement('div');q.className='q';
     q.setAttribute('role','radiogroup');q.setAttribute('aria-labelledby','qn'+qi);
     let opts='';
@@ -2043,10 +2151,10 @@ function pick(qi,oi){
   setHint('');
 }
 function gradeQuiz(silent){
-  if(Object.keys(answered).length<QUESTIONS.length){
-    const left=QUESTIONS.length-Object.keys(answered).length;
-    setHint('Please answer all '+QUESTIONS.length+' questions — '+left+' still to go.');
-    const miss=QUESTIONS.findIndex((_,qi)=>answered[qi]==null);
+  if(Object.keys(answered).length<currentQuiz.length){
+    const left=currentQuiz.length-Object.keys(answered).length;
+    setHint('Please answer all '+currentQuiz.length+' questions — '+left+' still to go.');
+    const miss=currentQuiz.findIndex((_,qi)=>answered[qi]==null);
     if(miss>-1){
       const grp=document.getElementById('qn'+miss);if(grp)grp.scrollIntoView({behavior:'smooth',block:'center'});
       const fr=document.querySelector('.opt[data-q="'+miss+'"] input');if(fr)fr.focus();
@@ -2055,7 +2163,7 @@ function gradeQuiz(silent){
   }
   setHint('');
   let score=0;
-  QUESTIONS.forEach((item,qi)=>{
+  currentQuiz.forEach((item,qi)=>{
     const opts=document.querySelectorAll(`.opt[data-q="${qi}"]`);
     opts.forEach(o=>{o.classList.add('locked');o.classList.remove('sel');const r=o.querySelector('input');if(r){r.checked=false;r.disabled=true;}});
     const chosen=answered[qi];
@@ -2066,12 +2174,12 @@ function gradeQuiz(silent){
   });
   document.getElementById('submitQuiz').style.display='none';
   const res=document.getElementById('quizResult');res.classList.add('show');
-  document.getElementById('scoreLine').textContent=score+'/'+QUESTIONS.length;
+  document.getElementById('scoreLine').textContent=score+'/'+currentQuiz.length;
   const pass=score>=6;
   document.getElementById('resultMsg').innerHTML=pass
     ? "🎉 Excellent! You've passed the Knowledge Check and completed the training."
-    : "You scored "+score+"/"+QUESTIONS.length+". Review the lessons and try again — you need 6 to pass.";
-  quizState={score:score,passed:pass,answers:Object.assign({},answered),name:(quizState&&quizState.name)||''};
+    : "You scored "+score+"/"+currentQuiz.length+". Review the lessons and try again — you need 6 to pass.";
+  quizState={score:score,passed:pass,answers:Object.assign({},answered),instance:currentQuiz,name:(quizState&&quizState.name)||''};
   if(pass){visited.add(9);updateProg();}
   showCert(pass,score);
   saveProgress();
@@ -2081,13 +2189,15 @@ function retryQuiz(){
   document.getElementById('quizResult').classList.remove('show');
   document.getElementById('submitQuiz').style.display='inline-flex';
   const wrap=document.getElementById('certWrap');if(wrap)wrap.hidden=true;
-  quizState={score:null,passed:false,answers:{},name:(quizState&&quizState.name)||''};
+  quizState={score:null,passed:false,answers:{},instance:null,name:(quizState&&quizState.name)||''};
   saveProgress();
   buildQuiz();
 }
-/* restore a previously-passed quiz into its graded state (silent) */
+/* restore a previously-passed quiz (its exact question set) into graded state (silent) */
 function restoreQuiz(){
-  if(quizState&&quizState.passed&&quizState.answers&&Object.keys(quizState.answers).length===QUESTIONS.length){
+  if(quizState&&quizState.passed&&quizState.instance&&quizState.instance.length&&
+     quizState.answers&&Object.keys(quizState.answers).length===quizState.instance.length){
+    buildQuiz(quizState.instance);
     answered=Object.assign({},quizState.answers);
     gradeQuiz(true);
   }
@@ -2100,7 +2210,7 @@ function showCert(pass,score){
   try{if(typeof CONFIG!=='undefined'&&CONFIG.brandSubtitle)inst=CONFIG.brandSubtitle;}catch(e){}
   document.getElementById('certInst').textContent=inst;
   document.getElementById('certOrg').textContent=inst;
-  document.getElementById('certScore').textContent=score+' / '+QUESTIONS.length;
+  document.getElementById('certScore').textContent=score+' / '+currentQuiz.length;
   document.getElementById('certDate').textContent=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
   const ni=document.getElementById('certName');
   if(ni&&quizState&&quizState.name)ni.value=quizState.name;
@@ -2117,7 +2227,7 @@ function printCertificate(){
   document.body.classList.add('printing-cert');
   window.print();
 }
-window.addEventListener('afterprint',function(){document.body.classList.remove('printing-cert');});
+window.addEventListener('afterprint',function(){document.body.classList.remove('printing-cert','printing-wb','printing-we');});
 
 /* ---- boot: restore progress, route to deep-linked module ---- */
 restoreState();
@@ -2393,13 +2503,15 @@ updateProg();
   function aiMsg(t){sbAiOut.hidden=false;sbAiOut.innerHTML='<div class="sb-ai-msg">'+t+'</div>';}
   function renderAi(options){
     var h='<div class="sb-step"><span class="sb-stepn">★</span> AI suggestions <span class="sb-ai-badge">Qwen3 · Cloudflare Workers AI</span></div><div class="sb-ai-cards">';
-    options.forEach(function(opt){h+='<div class="sb-ai-card"><p>'+esc(opt)+'</p><div class="sb-ai-acts"><button type="button" class="sb-mini sb-ai-copy">⧉ Copy</button></div></div>';});
+    options.forEach(function(opt){h+='<div class="sb-ai-card"><p>'+esc(opt)+'</p><div class="sb-ai-acts"><button type="button" class="sb-mini sb-ai-copy">⧉ Copy</button><button type="button" class="sb-mini sb-ai-save">➕ Save</button></div></div>';});
     h+='</div><p class="sb-ai-foot">AI-generated — always check it fits your real work, resources and dates before using it.</p>';
     sbAiOut.hidden=false;sbAiOut.innerHTML=h;
     var cards=sbAiOut.querySelectorAll('.sb-ai-card');
     Array.prototype.forEach.call(cards,function(card,i){
       var btn=card.querySelector('.sb-ai-copy');
       btn.addEventListener('click',function(){copyText(options[i],btn);});
+      var sv=card.querySelector('.sb-ai-save');
+      if(sv)sv.addEventListener('click',function(){if(wbAdd(options[i])){var o=sv.innerHTML;sv.innerHTML='✓ Saved';setTimeout(function(){sv.innerHTML=o;},1200);}});
     });
   }
   if(sbAi&&sbAiOut){
@@ -2428,6 +2540,81 @@ updateProg();
       copyText(txt,sbCopy);
     });
   }
+
+  /* ---------- 8 · My SMART workbook (saved targets, exportable) ---------- */
+  var WB_LS='espar-workbook-v1', wb=[];
+  try{wb=JSON.parse(localStorage.getItem(WB_LS)||'[]')||[];}catch(e){wb=[];}
+  if(!Array.isArray(wb))wb=[];
+  function wbPersist(){try{localStorage.setItem(WB_LS,JSON.stringify(wb));}catch(e){}}
+  function brandName(){var n='your institution';try{if(typeof CONFIG!=='undefined'&&CONFIG.brandSubtitle)n=CONFIG.brandSubtitle;}catch(e){}return n;}
+  function wbFeedback(msg,ok){var f=document.getElementById('wbFeedback');if(!f)return;
+    f.className='sb-feedback '+(ok===false?'warn':'ok');f.textContent=msg||'';
+    if(msg)setTimeout(function(){if(f.textContent===msg)f.textContent='';},2600);}
+  function wbAdd(text){
+    text=(text||'').trim();
+    if(!text){wbFeedback('Nothing to save yet.',false);return false;}
+    if(wb.indexOf(text)>-1){wbFeedback('That target is already in your workbook.',false);return false;}
+    wb.push(text);wbPersist();wbRender();wbFeedback('Saved to your workbook.',true);return true;
+  }
+  function wbRemove(i){wb.splice(i,1);wbPersist();wbRender();}
+  function wbText(){return wb.map(function(t,i){return (i+1)+'. '+t;}).join('\n\n');}
+  function wbRender(){
+    var list=document.getElementById('wbList');if(!list)return;
+    list.innerHTML='';
+    wb.forEach(function(t,i){
+      var li=document.createElement('li');li.className='wbook-item';
+      li.innerHTML='<span class="wb-n">'+(i+1)+'</span><span class="wb-t"></span><button type="button" class="wb-del" aria-label="Remove target '+(i+1)+'">×</button>';
+      li.querySelector('.wb-t').textContent=t;
+      li.querySelector('.wb-del').addEventListener('click',function(){wbRemove(i);});
+      list.appendChild(li);
+    });
+    var count=document.getElementById('wbCount');if(count)count.textContent=wb.length+' saved';
+    var empty=document.getElementById('wbEmpty');if(empty)empty.hidden=wb.length>0;
+    var has=wb.length>0;
+    ['wbCopyAll','wbDownload','wbPrint','wbClear'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=!has;});
+  }
+  var sbSaveWb=document.getElementById('sbSaveWb');
+  if(sbSaveWb){sbSaveWb.addEventListener('click',function(){
+    var txt=sbPrev?sbPrev.textContent.trim():'';
+    if(!txt||txt.indexOf('Fill the boxes')===0){wbFeedback('Build the target above first, then save.',false);return;}
+    wbAdd(txt);
+  });}
+  var wbCopyAll=document.getElementById('wbCopyAll');
+  if(wbCopyAll){wbCopyAll.addEventListener('click',function(){
+    if(!wb.length){wbFeedback('Your workbook is empty.',false);return;}
+    copyText(wbText(),wbCopyAll);wbFeedback('All targets copied.',true);
+  });}
+  var wbDownload=document.getElementById('wbDownload');
+  if(wbDownload){wbDownload.addEventListener('click',function(){
+    if(!wb.length){wbFeedback('Your workbook is empty.',false);return;}
+    var header='My SMART targets — '+brandName()+'\n'+new Date().toLocaleDateString()+'\n\n';
+    var blob=new Blob([header+wbText()+'\n'],{type:'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='my-smart-targets.txt';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    wbFeedback('Downloaded my-smart-targets.txt',true);
+  });}
+  var wbPrintBtn=document.getElementById('wbPrint');
+  if(wbPrintBtn){wbPrintBtn.addEventListener('click',function(){
+    if(!wb.length){wbFeedback('Your workbook is empty.',false);return;}
+    var area=document.getElementById('wbPrintArea');if(!area)return;
+    var h='<h2>My SMART targets</h2><p class="wbp-meta">'+esc(brandName())+' · '+esc(new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}))+'</p><ol>';
+    wb.forEach(function(t){h+='<li>'+esc(t)+'</li>';});h+='</ol>';
+    area.innerHTML=h;
+    document.body.classList.add('printing-wb');window.print();
+  });}
+  var wbClear=document.getElementById('wbClear');
+  if(wbClear){wbClear.addEventListener('click',function(){
+    if(!wb.length)return;
+    if(window.confirm('Remove all '+wb.length+' saved target(s) from your workbook?')){wb=[];wbPersist();wbRender();wbFeedback('Workbook cleared.',true);}
+  });}
+  wbRender();
+
+  /* ---------- 9 · Print the worked example (clean handout) ---------- */
+  var printWE=document.getElementById('printWE');
+  if(printWE){printWE.addEventListener('click',function(){
+    document.body.classList.add('printing-we');window.print();
+  });}
 })();
 </script>
 
