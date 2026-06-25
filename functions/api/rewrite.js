@@ -59,7 +59,7 @@ export async function onRequestPost(context) {
         "Give 2 concrete, practical actions the officer can take in their day-to-day stool-land work to strengthen this competency.",
         "Make the actions realistic for a public officer; if the rating is low, keep them simple and foundational.",
         "Each action ONE short sentence of plain professional English, under 28 words, starting with a verb.",
-        "Return ONLY valid JSON in the form {\"options\":[\"...\",\"...\"]} with exactly 2 actions. No commentary, no markdown."
+        "Return ONLY valid JSON in the form {\"options\":[\"...\",\"...\"]} with exactly 2 actions. Output the JSON object directly — never nest it inside a string, and add no text, markdown or reasoning before or after."
       ].join(" ");
       user = "Competency: " + competency + "\nOfficer's self-rating: " + rl;
     } else {
@@ -70,7 +70,7 @@ export async function onRequestPost(context) {
         "Each rewrite MUST contain: a clear action; a number or quantity; who it is reported to (e.g. the Supervisor or Director); and a deadline (a month, quarter or date).",
         "Keep each rewrite to ONE sentence of plain professional English, under 40 words.",
         "Use the 2026 appraisal cycle for any dates you add (months fall in 2026; a trailing January is January 2027).",
-        "Return ONLY valid JSON in the form {\"options\":[\"...\",\"...\",\"...\"]} with 2 or 3 options. No commentary, no markdown."
+        "Return ONLY valid JSON in the form {\"options\":[\"...\",\"...\",\"...\"]} with 2 or 3 options. Output the JSON object directly — never nest it inside a string, and add no text, markdown or reasoning before or after."
       ].join(" ");
       user = (focusArea ? ("Focus area: " + focusArea + "\n") : "") + "Draft target: " + draft;
     }
@@ -79,30 +79,18 @@ export async function onRequestPost(context) {
     try {
       ai = await env.AI.run(MODEL, {
         messages: [
-          { role: "system", content: sys },
+          { role: "system", content: sys + " /no_think" },
           { role: "user", content: user }
         ],
-        max_tokens: 800,
-        temperature: 0.4
+        max_tokens: 1024,
+        temperature: 0.3
       });
     } catch (e) {
       return json({ error: "The AI is busy right now — please use the offline checker." }, 502);
     }
 
     const resp = ai ? (ai.response != null ? ai.response : ai.result) : null;
-    let options = [];
-    if (resp && typeof resp === "object") {
-      if (Array.isArray(resp)) options = resp;
-      else if (Array.isArray(resp.options)) options = resp.options;
-      else options = parseOptions(JSON.stringify(resp));
-    } else {
-      options = parseOptions((resp != null ? resp : "").toString());
-    }
-    options = options
-      .filter(function (s) { return typeof s === "string"; })
-      .map(function (s) { return s.trim().replace(/^["']|["']$/g, ""); })
-      .filter(Boolean)
-      .slice(0, 3);
+    const options = normalizeOptions(resp);
     if (!options.length) return json({ error: "Could not produce a clean rewrite — please use the offline checker." }, 502);
     return json({ options: options });
   } catch (e) {
@@ -110,24 +98,74 @@ export async function onRequestPost(context) {
   }
 }
 
-function parseOptions(raw) {
-  if (!raw) return [];
-  let txt = raw.replace(/<think>[\s\S]*?<\/think>/gi, "").trim().replace(/^```(?:json)?/i, "").replace(/```$/,"").trim();
-  const tryParse = function (s) {
-    try { const o = JSON.parse(s); if (o && Array.isArray(o.options)) return o.options; } catch (e) {}
-    return null;
-  };
-  let opts = tryParse(txt);
-  if (!opts) {
-    const m = txt.match(/\{[\s\S]*\}/);
-    if (m) opts = tryParse(m[0]);
+// A string still carrying JSON structure is NOT a usable option — drop or unwrap it.
+function looksLikeJson(s) {
+  return typeof s === "string" && (/^\s*[\[{]/.test(s) || /"options"\s*:/.test(s) || /\\"options\\"/.test(s));
+}
+
+// Strip the model's reasoning/markdown wrappers from a raw text chunk.
+function cleanText(s) {
+  return String(s == null ? "" : s)
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .trim()
+    .replace(/^```(?:json)?/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
+}
+
+// Salvage complete quoted, sentence-like strings from truncated/escaped JSON text.
+// (An option cut off mid-sentence has no closing quote, so it is naturally skipped.)
+function harvestStrings(text) {
+  const out = [];
+  const unescaped = String(text).replace(/\\"/g, '"');
+  const re = /"([^"]{15,400})"/g;
+  let m;
+  while ((m = re.exec(unescaped))) {
+    const s = m[1].trim();
+    if (s && s.toLowerCase() !== "options") out.push(s);
   }
-  if (!opts) {
-    opts = txt.split(/\n+/).map(function (s) { return s.replace(/^[\s\-\d.)•*]+/, "").trim(); }).filter(function (s) { return s.length > 15; });
+  return out;
+}
+
+// Turn whatever the model returned (object, array, JSON-in-a-string, truncated
+// JSON, double-wrapped JSON, or plain text) into a clean list of option strings.
+export function normalizeOptions(resp, depth) {
+  depth = depth || 0;
+  let candidates;
+  if (resp && typeof resp === "object") {
+    if (Array.isArray(resp)) candidates = resp;
+    else if (Array.isArray(resp.options)) candidates = resp.options;
+    else candidates = [JSON.stringify(resp)];
+  } else {
+    candidates = [resp == null ? "" : String(resp)];
   }
-  return (opts || [])
+
+  const flat = [];
+  for (const c of candidates) {
+    if (typeof c !== "string") { if (c != null) flat.push(String(c)); continue; }
+    const s = cleanText(c);
+    if (looksLikeJson(s)) {
+      // The option is itself JSON (double-wrapped or truncated) — recover the real strings.
+      let inner = null;
+      try { const o = JSON.parse(s); if (o && Array.isArray(o.options)) inner = o.options; } catch (e) {}
+      if (!inner) {
+        const m = s.match(/\{[\s\S]*\}/);
+        if (m) { try { const o2 = JSON.parse(m[0]); if (o2 && Array.isArray(o2.options)) inner = o2.options; } catch (e) {} }
+      }
+      if (inner && depth < 3) normalizeOptions({ options: inner }, depth + 1).forEach(function (x) { flat.push(x); });
+      else harvestStrings(s).forEach(function (x) { flat.push(x); }); // truncated/unparseable → harvest
+    } else {
+      // plain text — split a numbered/bulleted list into items; otherwise keep whole
+      const items = s.split(/\n+/).filter(function (line) { return /^\s*(?:\d+[.)]|[-•*])\s+/.test(line); });
+      if (items.length >= 2) items.forEach(function (line) { flat.push(line); });
+      else flat.push(s);
+    }
+  }
+
+  return flat
     .filter(function (s) { return typeof s === "string"; })
-    .map(function (s) { return s.trim().replace(/^["']|["']$/g, ""); })
-    .filter(Boolean)
+    // strip a list marker prefix (1. / 2) / - / •) but NOT a leading figure like "45 of 50…"
+    .map(function (s) { return s.trim().replace(/^\s*(?:\d+[.)]|[-•*])\s+/, "").replace(/^["']|["']$/g, "").trim(); })
+    .filter(function (s) { return s && !looksLikeJson(s) && s.length >= 15 && s.length <= 400; })
     .slice(0, 3);
 }
