@@ -88,7 +88,9 @@ export async function onRequestPost(context) {
         { role: "user", content: "Draft target: improve reporting and submit on time" },
         { role: "assistant", content: '{"options":["Prepare the directorate\'s quarterly performance reports and submit them to the Supervisor by 15 April 2026, 15 July 2026, 15 October 2026 and 15 January 2027.","Compile the directorate\'s annual performance report and submit it to the Director by 31 January 2027.","Submit 4 quarterly service-delivery reports for the directorate\'s units to the Supervisor in April, July, October and December 2026."]}' },
         { role: "user", content: "Draft target: engage stakeholders regularly" },
-        { role: "assistant", content: '{"options":["Hold at least 4 sensitisation sessions with staff and stakeholders on the institution\'s services, and report to the Supervisor in March, June, September and December 2026.","Organise one annual stakeholder forum on the directorate\'s performance and submit a report to the Director by December 2026.","Collaborate with at least 2 sister directorates on shared deliverables and report outcomes to the Supervisor by December 2026."]}' }
+        { role: "assistant", content: '{"options":["Hold at least 4 sensitisation sessions with staff and stakeholders on the institution\'s services, and report to the Supervisor in March, June, September and December 2026.","Organise one annual stakeholder forum on the directorate\'s performance and submit a report to the Director by December 2026.","Collaborate with at least 2 sister directorates on shared deliverables and report outcomes to the Supervisor by December 2026."]}' },
+        { role: "user", content: "Draft target: submit monthly returns on time" },
+        { role: "assistant", content: '{"options":["Submit the directorate\'s monthly returns to the Supervisor by 5 April 2026, 5 May 2026, 5 June 2026 and 5 July 2026.","Prepare quarterly consolidated returns for the directorate and submit them to the Supervisor by 15 April 2026, 15 July 2026, 15 October 2026 and 15 January 2027.","Compile the half-year and annual activity returns for the directorate and submit them to the Director by 31 July 2026 and 31 January 2027."]}' }
       );
     }
     messages.push({ role: "user", content: user });
@@ -105,12 +107,24 @@ export async function onRequestPost(context) {
     }
 
     const resp = ai ? (ai.response != null ? ai.response : ai.result) : null;
-    const options = normalizeOptions(resp);
+    let options = normalizeOptions(resp);
+    if (mode === "target") options = preferHouseStyle(options);
     if (!options.length) return json({ error: "Could not produce a clean rewrite — please use the offline checker." }, 502);
     return json({ options: options });
   } catch (e) {
     return json({ error: "Something went wrong." }, 500);
   }
+}
+
+// Reject options that still carry AI tells: rolling deadlines ("each month",
+// "the 15th of each month") or banned filler ("accurate", "timely", "on time"…).
+const HOUSE_REJECT = /\b(?:each|every)\s+(?:month|week|quarter|fortnight|day)\b|\bthe\s+\d{1,2}(?:st|nd|rd|th)?\s+of\s+(?:each|every)\b|\b(?:accurate|timely|effective(?:ly)?|efficient(?:ly)?|properly|regularly|appropriately|ongoing)\b|\bon\s+time\b|\bas\s+and\s+when\b|100%\s*accuracy/i;
+
+// Keep only clean options; if every option is flagged, keep the original set
+// rather than fail (the page already tells users to check the wording).
+export function preferHouseStyle(options) {
+  const clean = (options || []).filter(function (o) { return typeof o === "string" && !HOUSE_REJECT.test(o); });
+  return clean.length ? clean : (options || []);
 }
 
 // A string still carrying JSON structure is NOT a usable option — drop or unwrap it.
