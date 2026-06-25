@@ -157,6 +157,11 @@
   .tl-item .when{font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px}
   .tl-item h4{font-size:18px;color:var(--green-d);margin:3px 0 6px}
   .tl-item p{font-size:14px;color:var(--muted);margin:0}
+  .tl-item.followup{border-style:dashed;background:#fbfaf4}
+  .tl-item.followup::before{background:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+  .tl-item.followup .when{color:var(--gold-d)}
+  .tl-item .fu-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+    color:var(--gold-d);background:#fff5d6;border:1px solid #ecd98a;border-radius:99px;padding:2px 9px;margin:4px 0 2px}
 
   /* flip cards */
   .flipgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -822,14 +827,14 @@ else applyConfig();
     <!-- 4 CYCLE / PHASES -->
     <section class="chapter" data-ch="4">
       <span class="eyebrow">Module 4</span>
-      <h2 class="title">The Appraisal Cycle — Three Phases</h2>
-      <p class="lead">The appraisal year runs on a clear rhythm. Knowing the timing keeps you compliant and stress-free.</p>
+      <h2 class="title">The Appraisal Cycle</h2>
+      <p class="lead">The appraisal year runs on a clear rhythm — three formal phases, plus the decision-making that flows from them. Knowing the timing keeps you compliant and stress-free.</p>
 
       <div class="timeline">
         <div class="tl-item"><div class="when">January</div><h4>1 · Performance Planning</h4><p>Appraiser and appraisee meet to agree focus areas, SMART targets, resources required, competencies and a learning plan.</p></div>
         <div class="tl-item"><div class="when">July</div><h4>2 · Mid-Year Review</h4><p>Progress on each target is honestly assessed. Targets and timelines are adjusted where needed; support is arranged.</p></div>
         <div class="tl-item"><div class="when">December</div><h4>3 · End-of-Year Assessment</h4><p>Final scoring of targets (60) and competencies (40) for a total out of 100.</p></div>
-        <div class="tl-item"><div class="when">Ongoing</div><h4>4 · Decision Making</h4><p>Outcomes feed career development plans, training needs, and the reward &amp; sanction process.</p></div>
+        <div class="tl-item followup"><div class="when">Ongoing</div><span class="fu-tag">Follow-through</span><h4>Decision Making</h4><p>Flows from the three phases — outcomes feed career development plans, training needs, and the reward &amp; sanction process.</p></div>
       </div>
 
       <div class="tip"><b>💡 Remember:</b> Outcomes of the mid-year review must be <b>fed back into the targets and timelines</b> — the cycle is a loop, not a straight line.</div>
