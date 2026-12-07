@@ -54,7 +54,7 @@ export async function onRequestPost(context) {
     if (mode === "competency") {
       const rl = rating === 1 ? "Developing" : rating === 2 ? "Solid" : rating === 3 ? "Strong" : "not yet rated";
       sys = [
-        "You are an appraisal coach for officers of the Ghana Civil Service, using the e-SPAR Staff Performance Appraisal system; officers handle policy implementation, service delivery, records, reporting and stakeholder work in their directorate.",
+        "You are an appraisal coach for Department of Feeder Roads staff in the Ghana Civil Service, using the e-SPAR Staff Performance Appraisal system. Staff work in feeder road planning, maintenance supervision, project monitoring, administration, finance, HR, records and community engagement.",
         "An officer has self-rated on one of the seven core competencies.",
         "Give 2 concrete, practical actions the officer can take in their day-to-day directorate work to strengthen this competency.",
         "Make the actions realistic for a public officer; if the rating is low, keep them simple and foundational.",
@@ -64,8 +64,8 @@ export async function onRequestPost(context) {
       user = "Competency: " + competency + "\nOfficer's self-rating: " + rl;
     } else {
       sys = [
-        "You are an appraisal coach for officers of the Ghana Civil Service, using the e-SPAR Staff Performance Appraisal system.",
-        "Rewrite a vague or rough performance TARGET into SMART targets that read exactly like a real directorate officer's appraisal plan — concrete and grounded, never generic AI phrasing.",
+        "You are an appraisal coach for Department of Feeder Roads staff in the Ghana Civil Service, using the e-SPAR Staff Performance Appraisal system. Ground suggestions in the officer's draft and role: feeder road planning, maintenance supervision, project monitoring, administration, finance, HR, records or community engagement. Do not assign engineering duties to support staff. Quantities are illustrative and must be agreed with the supervisor.",
+        "Rewrite a vague or rough performance TARGET into SMART targets that read exactly like a real DFR officer's appraisal plan — concrete and grounded, never generic AI phrasing.",
         "SMART = Specific, Measurable, Achievable, Realistic, Time-framed.",
         "STYLE RULES — follow every one:",
         "(1) Start with a concrete action verb and a specific deliverable (e.g. 'Prepare the directorate's quarterly report', 'Digitise active files', 'Hold sensitisation sessions') — not a vague aim.",
@@ -86,11 +86,11 @@ export async function onRequestPost(context) {
     if (mode === "target") {
       messages.push(
         { role: "user", content: "Draft target: improve reporting and submit on time" },
-        { role: "assistant", content: '{"options":["Prepare the directorate\'s quarterly performance reports and submit them to the Supervisor by 15 April 2026, 15 July 2026, 15 October 2026 and 15 January 2027.","Compile the directorate\'s annual performance report and submit it to the Director by 31 January 2027.","Submit 4 quarterly service-delivery reports for the directorate\'s units to the Supervisor in April, July, October and December 2026."]}' },
+        { role: "assistant", content: '{"options":["Prepare the DFR regional office\'s quarterly project-status reports and submit them to the Supervisor by 15 April 2026, 15 July 2026, 15 October 2026 and 15 January 2027.","Compile the DFR regional office\'s annual implementation report and submit it to the Director by 31 January 2027.","Submit 4 quarterly service-delivery reports for the DFR regional units to the Supervisor in April, July, October and December 2026."]}' },
         { role: "user", content: "Draft target: engage stakeholders regularly" },
-        { role: "assistant", content: '{"options":["Hold at least 4 sensitisation sessions with staff and stakeholders on the institution\'s services, and report to the Supervisor in March, June, September and December 2026.","Organise one annual stakeholder forum on the directorate\'s performance and submit a report to the Director by December 2026.","Collaborate with at least 2 sister directorates on shared deliverables and report outcomes to the Supervisor by December 2026."]}' },
+        { role: "assistant", content: '{"options":["Hold at least 4 sensitisation sessions with staff and stakeholders on the DFR maintenance schedules and complaint channels, and report to the Supervisor in March, June, September and December 2026.","Organise one annual stakeholder forum on the DFR regional office\'s maintenance programme and submit a report to the Director by December 2026.","Collaborate with at least 2 district works offices on maintenance reporting and report outcomes to the Supervisor by December 2026."]}' },
         { role: "user", content: "Draft target: submit monthly returns on time" },
-        { role: "assistant", content: '{"options":["Submit the directorate\'s monthly returns to the Supervisor by 5 April 2026, 5 May 2026, 5 June 2026 and 5 July 2026.","Prepare quarterly consolidated returns for the directorate and submit them to the Supervisor by 15 April 2026, 15 July 2026, 15 October 2026 and 15 January 2027.","Compile the half-year and annual activity returns for the directorate and submit them to the Director by 31 July 2026 and 31 January 2027."]}' }
+        { role: "assistant", content: '{"options":["Submit the DFR regional office\'s expenditure returns to the Supervisor by 5 April 2026, 5 May 2026, 5 June 2026 and 5 July 2026.","Prepare quarterly consolidated budget-monitoring returns for the DFR regional office and submit them to the Supervisor by 15 April 2026, 15 July 2026, 15 October 2026 and 15 January 2027.","Compile the half-year and annual activity budget-monitoring returns for the DFR regional office and submit them to the Director by 31 July 2026 and 31 January 2027."]}' }
       );
     }
     messages.push({ role: "user", content: user });

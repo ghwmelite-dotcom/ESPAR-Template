@@ -1,0 +1,29 @@
+.navlink{width:100%;border:0;background:transparent;text-align:left;font:inherit;color:var(--ink)}
+.explored-label{font-size:12px;color:var(--muted);white-space:nowrap}
+.training-tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:24px 0;line-height:1.65}
+.training-tool,#workedExample{scroll-margin-top:88px}
+.training-exercise{border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
+.practical-shortcuts{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 24px}
+.training-tool h2,.training-tool h3{color:var(--green-d);margin:0 0 12px}
+.training-tool p{max-width:78ch}
+.training-tool textarea,.training-tool input[type=number]{display:block;width:100%;box-sizing:border-box;border:1px solid var(--muted);border-radius:8px;padding:12px;font:inherit;background:var(--card);color:var(--ink);margin:8px 0 16px}
+.training-tool textarea{min-height:132px;resize:vertical}
+.training-tool label{display:block;margin:12px 0}
+.training-tool label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:12px;min-height:44px}
+.training-tool input[type=checkbox],.training-tool input[type=radio]{accent-color:var(--green);width:20px;height:20px;flex-shrink:0;margin-top:4px}
+.training-tool fieldset{border:1px solid var(--line);padding:16px;margin:16px 0;border-radius:8px;min-width:0}
+.training-tool legend{font-weight:700;padding:0 6px}
+.training-tool summary{cursor:pointer;font-weight:700;color:var(--green-d);min-height:48px;align-content:center}
+.training-tool details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.training-tool ul,.training-tool ol{padding-left:24px}
+.training-tool .tool-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.training-tool .btn{min-height:48px}
+.training-status{display:flex;gap:16px;flex-wrap:wrap;padding:16px 0;color:var(--green-d);font-weight:700}
+.training-note,.tool-status{font-size:14px;color:var(--muted)}
+.tool-status{min-height:24px}
+.exercise-checks[hidden],.training-tool [hidden]{display:none!important}
+.exercise-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.training-tool :is(button,a,input,textarea,summary):focus-visible,.navlink:focus-visible,.acc-h:focus-visible,.flip:focus-visible,.tab:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.training-tool .resource-link{display:inline-flex;align-items:center;padding:12px 16px;border:1px solid var(--green);border-radius:8px;color:var(--green-d);font-weight:700;text-decoration:none;min-height:48px;box-sizing:border-box}
+@media(max-width:640px){.training-tool{padding:20px}.exercise-grid{grid-template-columns:1fr}.explored-label{display:none}.training-status{gap:8px;flex-direction:column}}
+@media print{.training-tool button,.training-tool textarea{display:none}.training-tool{break-inside:avoid}}

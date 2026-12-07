@@ -1,6 +1,27 @@
 # E-SPAR Interactive Training — Configurable Institution Platform
 
-A self-contained, single-file interactive training platform on the **Staff
+## Current training: Department of Feeder Roads
+
+The page is configured for **Department of Feeder Roads (DFR) staff**, attending
+**virtual training on Tuesday, 8 December and Wednesday, 9 December 2026**.
+The welcome includes a suggested two-day route and virtual participation guidance.
+Session times and the meeting link are supplied separately by the organisers.
+
+The worked example follows a fictional DFR Schedule Officer supporting a regional
+office in the 2026 appraisal year. Separate technical and support-role examples
+show how to draft targets for the next planning cycle. All quantities and scores
+are illustrative. The printable certificate records Knowledge Check completion;
+practice is self-reported and virtual-session attendance is confirmed separately.
+
+The learning aids include four draft-and-review exercises, an eleven-step
+full-cycle practical checklist, a five-question starting diagnostic, a final quiz
+with guaranteed core-topic coverage, troubleshooting, a printable quick reference
+and a downloadable worksheet. The appraiser leads end-year assessment and awards
+official scores; appraisees supply required inputs and respond to the assessment.
+
+See [the adaptation brief](docs/dfr-training-2026-12-08.md) for scope and sources.
+
+A static interactive training platform on the **Staff
 Performance Appraisal System** and **e-SPAR** for officers of the Ghana Civil
 Service.
 
@@ -11,16 +32,20 @@ institution **identity**, **mandate**, the **welcome line**, and the **worked
 example** are configured per institution — and almost all of that is driven by a
 single `CONFIG` block.
 
-The whole application is one file: `public/index.html`. There is no build step.
+The core lessons are in `public/index.html`. DFR learning aids use
+`public/training-tools.js` and `public/training-tools.css`. There is no build step.
 
 ---
 
 ## Configuring the platform for an institution
 
-There are exactly **two** places to edit:
+The core institution content is configured in two places:
 
 1. The **`CONFIG` block** — for identity, mandate, framework line and welcome.
 2. The **WORKED EXAMPLE zone** — for the deep, persona-driven appraisal example.
+
+For another training, also review the session plan, exercises in
+`public/training-tools.js`, and the two DFR take-away resources listed below.
 
 ### 1 · The `CONFIG` block
 
@@ -137,7 +162,11 @@ update all four:
 ## Project layout
 
 ```
-public/index.html        The entire application (edit CONFIG + WORKED EXAMPLE here)
+public/index.html        Core lessons (edit CONFIG + WORKED EXAMPLE here)
+public/training-tools.js DFR diagnostic, exercises, status and learning aids
+public/training-tools.css Styles for the DFR learning aids
+public/dfr-quick-reference.html Printable roles, cycle, evidence and scoring guide
+public/dfr-practice-worksheet.txt Downloadable blank full-cycle worksheet
 public/favicon.png       Favicon (institution-agnostic)
 public/_headers          HTTP headers (institution-agnostic)
 public/_redirects        www -> apex canonical redirect (domain-specific)
