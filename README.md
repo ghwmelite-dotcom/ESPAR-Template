@@ -119,7 +119,8 @@ way.
 It is a static file — open `public/index.html` in a browser, or serve the folder:
 
 ```bash
-npx wrangler pages dev public
+npm ci
+npm run dev
 ```
 
 The AI SMART-target rewrite (`functions/api/rewrite.js`) requires the Workers AI
@@ -134,7 +135,7 @@ The platform deploys to the Cloudflare Pages project
 **`espar-training-template`** via direct upload:
 
 ```bash
-npx wrangler pages deploy public --project-name espar-training-template
+npm run deploy
 ```
 
 > The Pages config does not support `account_id`. Set

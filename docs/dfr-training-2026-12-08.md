@@ -157,3 +157,50 @@ Additional failure-path checks passed: a failed quiz hides the certificate;
 retry clears the displayed passed status; the Day 1 exercise shortcut focuses
 the draft field; the troubleshooting shortcut works; and the learning aids also
 load when the distributed training folder is opened directly via file URL.
+
+
+## Production release — 8 December 2026
+
+- All earlier local commits and the DFR adaptation were pushed to GitHub main.
+- Production URL: https://espar-training.ohcsghana.org/
+- Cloudflare Pages project: espar-training-template, production branch main.
+- Deployed application commit: cee7b24.
+- Verified deployment: f6691f8c-daac-40dd-8ebf-7299af1ca06d.
+- Deployment URL: https://f6691f8c.espar-training-template.pages.dev
+
+### Live verification
+
+The live custom domain passed the diagnostic, all four draft/review exercises,
+review invalidation after editing, browser persistence, response export, all
+eleven checklist steps, and the quiz/certificate flow. Twenty randomized quiz
+samples retained all six required core topics. Shared diagnostic/final-topic
+comparison, module focus, input labels and keyboard review tabs passed. The
+welcome, practical and quiz screens had no horizontal overflow at 390, 768,
+1280 and 1440 pixels; no browser JavaScript errors were recorded.
+
+The printable quick reference and worksheet returned HTTP 200; the reference
+printed to PDF. Live JavaScript, CSS and worksheet bytes matched the release
+files. Cloudflare adds its normal protection/analytics markup to HTML responses,
+so byte-for-byte HTML equality was not used as a release gate.
+
+### AI dependency repair discovered during release
+
+The initial deployment exposed a pre-existing dependency on
+@cf/qwen/qwen3-30b-a3b-fp8, which Cloudflare retired on 20 November 2026.
+Migrated to the supported @cf/qwen/qwen3.8-27b model, set low reasoning effort
+and JSON output, and supported the documented chat-completion response shape
+alongside the older response shape. Explicit draft years are retained in the
+prompt instructions. The learner-facing badge now says Review before use.
+
+Mocked target/competency requests passed for both response formats. After the
+corrected production deployment, real requests on the custom domain returned
+HTTP 200: three usable SMART-target options and two competency actions. The
+manual tools remain available independently of AI. Generated suggestions still
+require participant/supervisor review.
+
+Sources:
+- https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/
+- https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/
+
+External portal account provisioning and submission of actual staff appraisal
+records were outside this release verification.
