@@ -2822,7 +2822,7 @@ updateProg();
   var sbAi=document.getElementById('sbAi'), sbAiOut=document.getElementById('sbAiOut');
   function aiMsg(t){sbAiOut.hidden=false;sbAiOut.innerHTML='<div class="sb-ai-msg">'+t+'</div>';}
   function renderAi(options){
-    var h='<div class="sb-step"><span class="sb-stepn">★</span> AI suggestions <span class="sb-ai-badge">Qwen3 · Cloudflare Workers AI</span></div><div class="sb-ai-cards">';
+    var h='<div class="sb-step"><span class="sb-stepn">★</span> AI suggestions <span class="sb-ai-badge">Review before use</span></div><div class="sb-ai-cards">';
     options.forEach(function(opt){h+='<div class="sb-ai-card"><p>'+esc(opt)+'</p><div class="sb-ai-acts"><button type="button" class="sb-mini sb-ai-copy">⧉ Copy</button><button type="button" class="sb-mini sb-ai-save">➕ Save</button></div></div>';});
     h+='</div><p class="sb-ai-foot">AI-generated — always check it fits your real work, resources and dates before using it.</p>';
     sbAiOut.hidden=false;sbAiOut.innerHTML=h;

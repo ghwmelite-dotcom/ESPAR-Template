@@ -1,10 +1,10 @@
-// POST /api/rewrite — Workers AI helper (Qwen3-30B). Two modes:
+// POST /api/rewrite — Workers AI helper (Qwen3.8-27B). Two modes:
 //   mode:"target"     → rewrite a draft target into 2-3 SMART options (default)
 //   mode:"competency" → 2 practical actions to strengthen a competency
 // Guards: POST-only, input length cap, shared per-IP daily cap via KV.
 // AI is additive; the page keeps offline tools as a fallback.
 
-const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
+const MODEL = "@cf/qwen/qwen3.8-27b";
 const MAX_INPUT = 400; // characters
 const DAILY_CAP = 40;  // AI calls per IP per day (shared across both modes)
 
@@ -71,7 +71,7 @@ export async function onRequestPost(context) {
         "(1) Start with a concrete action verb and a specific deliverable (e.g. 'Prepare the directorate's quarterly report', 'Digitise active files', 'Hold sensitisation sessions') — not a vague aim.",
         "(2) Include a real quantity tied to that deliverable: a count of records, files, sessions, visits or reports, or a percentage shown WITH its figures (e.g. 'at least 4 sessions', '3,000 records', '45 of the 50 activities (90%)'). Choose a realistic number the officer can adjust.",
         "(3) Name who it is reported to — the Supervisor or the Director.",
-        "(4) Give SPECIFIC calendar dates in the 2026 cycle (e.g. '15 April 2026', 'by December 2026', 'by 31 January 2027'). NEVER write 'each month', 'every month', 'the 15th of each month' or any rolling deadline.",
+        "(4) Give SPECIFIC calendar dates. Preserve any explicit year and deadline supplied in the draft; otherwise use dates in the 2026 worked-example cycle. NEVER write 'each month', 'every month', 'the 15th of each month' or any rolling deadline.",
         "(5) BANNED words — never use any of: accurate, timely, effective, effectively, efficient, efficiently, properly, regularly, on time, as and when, appropriately, ongoing, or hollow claims like '100% accuracy'.",
         "(6) Plain professional English, ONE sentence, under 40 words. Keep each rewrite on the SAME topic as the draft.",
         "Give 2 or 3 DISTINCT rewrites of the same draft, each with a different deliverable, figure and deadline.",
@@ -82,7 +82,7 @@ export async function onRequestPost(context) {
 
     // Few-shot examples steer the model to the worked-example house style
     // (concrete deliverable + real figure + named recipient + specific 2026 date).
-    const messages = [{ role: "system", content: sys + " /no_think" }];
+    const messages = [{ role: "system", content: sys }];
     if (mode === "target") {
       messages.push(
         { role: "user", content: "Draft target: improve reporting and submit on time" },
@@ -99,14 +99,19 @@ export async function onRequestPost(context) {
     try {
       ai = await env.AI.run(MODEL, {
         messages: messages,
-        max_tokens: 1024,
+        max_completion_tokens: 2048,
+        reasoning_effort: "low",
+        response_format: { type: "json_object" },
         temperature: 0.3
       });
     } catch (e) {
       return json({ error: "The AI is busy right now — please use the offline checker." }, 502);
     }
 
-    const resp = ai ? (ai.response != null ? ai.response : ai.result) : null;
+    const choice = ai && Array.isArray(ai.choices) ? ai.choices[0] : null;
+    const resp = choice && choice.message && choice.message.content != null
+      ? choice.message.content
+      : ai ? (ai.response != null ? ai.response : ai.result) : null;
     let options = normalizeOptions(resp);
     if (mode === "target") options = preferHouseStyle(options);
     if (!options.length) return json({ error: "Could not produce a clean rewrite — please use the offline checker." }, 502);
