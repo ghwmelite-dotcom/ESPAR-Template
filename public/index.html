@@ -700,13 +700,15 @@ function applyConfig(){
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyConfig);
 else applyConfig();
 </script>
+<script>try{if(localStorage.getItem('dfr-sidebar-collapsed')==='true')document.documentElement.classList.add('modules-collapsed');}catch(e){}</script>
 <link rel="stylesheet" href="training-tools.css">
+<link rel="stylesheet" href="sidebar.css">
 </head>
 <body>
 
 <div id="topbar">
   <div class="wrap">
-    <button id="navtoggle" onclick="toggleNav()">☰</button>
+    <button id="navtoggle" type="button" aria-label="Open training modules" aria-controls="nav" aria-expanded="false" onclick="toggleNav()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="crest"></div>
     <div class="brand"><span data-cfg="abbr">DFR</span> · E-SPAR Training<small data-cfg="brandSubtitle">Department of Feeder Roads</small></div>
     <div id="progwrap"><div id="progbar"></div></div>
@@ -718,8 +720,14 @@ else applyConfig();
 
 <div class="shell">
   <!-- ============ SIDEBAR NAV ============ -->
-  <aside id="nav">
-    <h5>Training Modules</h5>
+  <aside id="nav" aria-label="Training modules">
+    <div class="nav-head">
+      <h5>Training modules</h5>
+      <button id="sidebarToggle" type="button" aria-label="Collapse training modules" aria-controls="navlist" aria-expanded="true" onclick="toggleNav()">
+        <svg class="sidebar-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16m7-11-3 3 3 3"/></svg>
+        <svg class="sidebar-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
     <div id="navlist"></div>
   </aside>
 
@@ -2260,7 +2268,9 @@ MODULES.forEach((m)=>{
   a.type='button';
   a.className='navlink'+(m.ch===0?' active':'');
   a.dataset.ch=m.ch;
-  a.innerHTML=`<span class="dot">${m.i}</span><span>${m.t}</span>`;
+  a.setAttribute('aria-label',m.t);
+  a.dataset.label=m.t;
+  a.innerHTML=`<span class="dot" aria-hidden="true">${m.i}</span><span class="navlabel">${m.t}</span>`;
   a.onclick=()=>go(m.ch);
   navlist.appendChild(a);
 });
@@ -2270,6 +2280,7 @@ function go(idx,fromHash){
   const ch=document.querySelector(`.chapter[data-ch="${idx}"]`);
   if(ch)ch.classList.add('show');
   current=idx;visited.add(idx);
+  if(window.innerWidth<=860)closeNav();
   const heading=ch&&ch.querySelector('h1,h2');
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
   document.querySelectorAll('.navlink').forEach(n=>{
@@ -2334,8 +2345,8 @@ function mytab(btn,id){
 }
 
 /* nav toggle (mobile) */
-function toggleNav(){document.getElementById('nav').classList.toggle('open');document.getElementById('scrim').classList.toggle('show')}
-function closeNav(){document.getElementById('nav').classList.remove('open');document.getElementById('scrim').classList.remove('show')}
+function toggleNav(){if(window.trainingSidebar){window.trainingSidebar.toggle();return;}document.getElementById('nav').classList.toggle('open');document.getElementById('scrim').classList.toggle('show')}
+function closeNav(){if(window.trainingSidebar){window.trainingSidebar.close();return;}document.getElementById('nav').classList.remove('open');document.getElementById('scrim').classList.remove('show')}
 
 /* scoring donut */
 function updateScore(){
@@ -3278,6 +3289,7 @@ li.fx-check.fx-done{background:#eef7ef}
   var init=document.querySelector('.chapter.show'); if(init)handleShow(init);
 })();
 </script>
+<script src="sidebar.js"></script>
 <script src="training-tools.js"></script>
 </body>
 </html>

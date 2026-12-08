@@ -155,8 +155,5 @@
     const tabs = Array.from(list.querySelectorAll('[role=tab]'));
     tabs.forEach(function (tab, i) { const panelId = (tab.getAttribute('onclick') || '').match(/'(.*?)'/); if (panelId) { tab.id = 'tab-' + panelId[1]; tab.setAttribute('aria-controls', panelId[1]); document.getElementById(panelId[1]).setAttribute('aria-labelledby', tab.id); } tab.addEventListener('keydown', function (event) { const offsets = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }; if (Object.hasOwn(offsets, event.key)) { event.preventDefault(); const next = tabs[(i + offsets[event.key] + tabs.length) % tabs.length]; next.click(); next.focus(); } }); });
   });
-  const navtoggle = document.getElementById('navtoggle'); navtoggle.setAttribute('aria-label', 'Toggle training modules'); navtoggle.setAttribute('aria-controls', 'nav');
-  const refreshNav = function () { navtoggle.setAttribute('aria-expanded', String(document.getElementById('nav').classList.contains('open'))); };
-  new MutationObserver(refreshNav).observe(document.getElementById('nav'), { attributes: true, attributeFilter: ['class'] }); refreshNav();
   updateStatus();
 })();

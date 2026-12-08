@@ -166,6 +166,8 @@ update all four:
 public/index.html        Core lessons (edit CONFIG + WORKED EXAMPLE here)
 public/training-tools.js DFR diagnostic, exercises, status and learning aids
 public/training-tools.css Styles for the DFR learning aids
+public/sidebar.js        Persistent desktop rail and accessible mobile drawer
+public/sidebar.css       Sidebar layout, transitions and reduced-motion support
 public/dfr-quick-reference.html Printable roles, cycle, evidence and scoring guide
 public/dfr-practice-worksheet.txt Downloadable blank full-cycle worksheet
 public/favicon.png       Favicon (institution-agnostic)

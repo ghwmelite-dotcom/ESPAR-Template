@@ -204,3 +204,26 @@ Sources:
 
 External portal account provisioning and submission of actual staff appraisal
 records were outside this release verification.
+
+
+## Collapsible module navigation — 8 December 2026
+
+Added a desktop collapse/expand control that reduces the 250px module panel to
+an 80px rail, freeing content space while retaining every module button and its
+active/completed state. Hover and keyboard focus reveal the module names.
+The desktop preference is saved in this browser and applied before stylesheet
+rendering; storage-disabled browsers still support both layouts.
+
+Mobile uses a separate slide-out drawer with an SVG close control, subtle
+backdrop blur, Escape/backdrop dismissal, focus containment and return, inert
+background content and no focusable off-screen navigation. Selecting a module
+closes the drawer and focuses the new chapter heading. Desktop preference is
+preserved across mobile/desktop breakpoint changes. Reduced-motion preferences
+disable the sidebar transitions.
+
+Focused browser checks passed collapse/expand, content-width gain, persistence,
+active states, tooltip labels, draft preservation, mobile keyboard/dismissal
+behaviour, storage-disabled fallback and zero horizontal overflow at 390, 768,
+860, 861, 1280 and 1440px. Existing diagnostic, exercises, workbook export,
+checklist, quiz and certificate regression checks also passed with no JavaScript
+errors. Desktop and mobile navigation screenshots were inspected.
